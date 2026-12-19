@@ -1,112 +1,160 @@
 # Wakafcorner Pro - Android Mobile Application
 
-![Wakafcorner Logo](app/src/main/res/drawable/wakafcorner.png)
+![Platform](https://img.shields.io/badge/Platform-Android-green.svg?style=flat&logo=android)
+![Language](https://img.shields.io/badge/Language-Java_8-orange.svg?style=flat&logo=java)
+![Target SDK](https://img.shields.io/badge/Target%20SDK-36-blue.svg?style=flat)
+![Min SDK](https://img.shields.io/badge/Min%20SDK-27%20(Android%208.1)-lightgrey.svg?style=flat)
+![License](https://img.shields.io/badge/License-Proprietary-red.svg?style=flat)
 
-**Wakafcorner Pro** adalah aplikasi Android berbasis Java untuk layanan dompet digital, PPOB (Pulsa & Payment Point Online Bank), pembayaran tagihan bulanan, transfer bank, isi saldo via Payment Gateway, dan Lapak UMKM.
+<p center="align">
+  <img src="app/src/main/res/drawable/wakafcorner.png" alt="Wakafcorner Logo" width="180"/>
+</p>
 
----
-
-## 📱 Informasi Aplikasi
-
-- **Nama Aplikasi**: Wakafcorner
-- **Package Name (Application ID)**: `com.wakafcorner.pro`
-- **Target SDK / Compile SDK**: 36 (Android 14/15+)
-- **Minimum SDK**: 27 (Android 8.1 Oreo)
-- **Bahasa Pemrograman**: Java 8
-- **UI System**: Android Material Design, CardView, Custom Toolbar, & Chrome Custom Tabs
+**Wakafcorner Pro** adalah aplikasi Android native berbasis Java yang menyediakan layanan finansial terpadu meliputi dompet digital, PPOB (Pulsa, Paket Data, Token Listrik, & Payment Point Online Bank), pembayaran tagihan bulanan, transfer bank, integrasi Payment Gateway, serta platform Lapak UMKM.
 
 ---
 
-## ✨ Fitur Utama
+## 📱 Informasi Proyek & Spesifikasi Teknis
 
-### 1. 💳 Isi Saldo & Payment Gateway
-- **Integrasi Multi Payment Gateway**: Mendukung **DOKU**, **Midtrans**, dan **Xendit** dengan peluncuran halaman pembayaran otomatis menggunakan Chrome Custom Tabs.
-- **Pilihan Nominal Cepat**: Tombol nominal cepat (10rb, 20rb, 50rb, 100rb, 200rb, 500rb) dan kalkulasi otomatis.
+| Parameter | Spesifikasi |
+| :--- | :--- |
+| **Nama Aplikasi** | Wakafcorner |
+| **Application ID** | `com.wakafcorner.pro` |
+| **Namespace Gradle** | `com.wakafcorner.pro` |
+| **Target SDK / Compile SDK** | 36 (Android 14 / 15+) |
+| **Minimum SDK** | 27 (Android 8.1 Oreo) |
+| **Bahasa Pemrograman** | Java 8 |
+| **UI Design System** | Modern Material Design, CardView, Custom Toolbar, & Custom Tabs |
+| **Perusahaan** | PT WAKAFCORNER DIGITAL SOLUTION |
+| **Website Resmi** | [www.wakafcorner.com](https://www.wakafcorner.com) |
 
-### 2. 📲 PPOB & Isi Ulang
-- Pulsa Reguler & Transfer (Telkomsel, Indosat, XL, Axis, Tri, Smartfren, By.U)
-- Paket Data, Paket Nelfon, & Paket SMS
-- Token Listrik PLN
-- Voucher Game, Streaming (Vidio, Spotify), & Google Play Code
-- Masa Aktif Kartu
+---
+
+## ✨ Fitur-Fitur Utama Aplikasi
+
+### 1. 💳 Isi Saldo & Payment Gateway (Topup)
+- **Multi Payment Gateway**: Integrasi gateway **DOKU**, **Midtrans**, dan **Xendit** dengan *redirect* pembayaran otomatis menggunakan Chrome Custom Tabs.
+- **Pilihan Nominal Cepat**: Pilihan *nominal preset* (Rp 10.000, Rp 20.000, Rp 50.000, Rp 100.000, Rp 200.000, Rp 500.000).
+
+### 2. 📲 PPOB (Isi Ulang & Voucher)
+- **Pulsa & Paket Data**: Telkomsel, Indosat Ooredoo, XL Axiata, Axis, Tri, Smartfren, By.U (Reguler & Transfer).
+- **Listrik PLN**: Pembelian Token Listrik PLN Prepaid.
+- **Voucher Hiburan & Game**: Google Play Code, Voucher Game (Mobile Legends, Free Fire, PUBG, Unipin), Streaming (Vidio, Spotify).
+- **Masa Aktif Kartu**: Pembelian perpanjangan masa aktif kartu.
 
 ### 3. 🧾 Pembayaran Tagihan (PPOB Pascapayar)
-- PLN Pascapayar
-- BPJS Kesehatan
-- PDAM (Seluruh Kabupaten/Kota)
-- Telkom / Indihome / Internet & TV Kabel
-- Multifinance (BFI, WOM, FIF, Adira, dll)
-- PBB (Pajak Bumi & Bangunan)
-- Gas PGN
+- **Tagihan Listrik**: PLN Pascapayar & Non-Taglis.
+- **Kesehatan**: BPJS Kesehatan.
+- **Air Bersih**: PDAM Seluruh Kabupaten & Kota di Indonesia.
+- **Telekomunikasi & TV**: Telkom, Indihome, Biznet, First Media, TV Kabel.
+- **Finance**: Multifinance (FIF, WOM, BFI, Adira, Mega Auto Finance, dll).
+- **Lainnya**: Pajak Bumi & Bangunan (PBB) & Gas PGN.
 
 ### 4. 💸 Transfer & Disbursement
-- Transfer ke sesama akun Wakafcorner
-- Transfer ke Rekening Bank (BCA, Mandiri, BNI, BRI, BSI, dll) via Disbursement Gateway
-- Pengisian E-Wallet (DANA, OVO, GoPay, LinkAja, ShopeePay, Maxim, Isaku, Sakuku, E-Money, Brizzi, TapCash)
+- Transfer Saldo ke sesama pengguna Wakafcorner.
+- Transfer antar Rekening Bank (BCA, Mandiri, BNI, BRI, BSI, CIMB, Permata, dll) via Disbursement Gateway.
+- Topup E-Wallet / Dompet Digital: DANA, OVO, GoPay, LinkAja, ShopeePay, Maxim Driver/User, Gojek Driver, Grab Driver, Isaku, Sakuku, Doku, Brizzi, TapCash, & Mandiri E-Money.
 
 ### 5. 🏪 Lapak UMKM & Produk
-- Katalog produk UMKM lokal
-- Pendaftaran lapak & pencarian produk
+- Katalog produk UMKM lokal berbasis kategori.
+- Pendaftaran mitra lapak & fitur pencarian produk terpadu.
 
-### 6. 🔐 Keamanan & Fitur Tambahan
-- **Autentikasi PIN & Biometrik**: Proteksi transaksi menggunakan PIN 6-digit & Sidik Jari (Biometric API).
-- **Cetak Struk & PDF**: Cetak struk pembayaran via Thermal Printer Bluetooth & export bukti transaksi PDF.
-- **Referral & Bonus Downline**: Sistem komisi referral dan jaringan downline.
-
----
-
-## 🛠️ Teknologi & Library Utama
-
-| Library / Tool | Kegunaan |
-| :--- | :--- |
-| **AndroidX AppCompat & Material3** | Komponen UI & Navigasi |
-| **Volley** | Networking & HTTP Requests |
-| **Firebase Crashlytics & Messaging** | Tracking Error & Push Notification |
-| **Chrome Custom Tabs** | Web Redirection Payment Gateway |
-| **Picasso & Glide** | Pemuatan & Caching Gambar |
-| **Shimmer Android** | Efek Shimmer Skeleton Loading |
-| **iTextPDF** | Generator Bukti Struk PDF |
-| **RootBeer** | Root Detection Security |
+### 6. 🔒 Keamanan & Fitur Tambahan
+- **Proteksi PIN 6-Digit & Biometrik**: Keamanan ganda dengan transaksi terenkripsi & verifikasi Sidik Jari (Fingerprint API).
+- **Cetak Struk & Ekspor PDF**: Cetak bukti bayar menggunakan Thermal Printer Bluetooth & ekspor dokumen PDF.
+- **Referral & Bonus Downline**: Sistem jaringan referral, komisi downline, dan kalkulator bonus.
 
 ---
 
-## 🌐 Konfigurasi Domain & Endpoint
+## 🏗️ Struktur Direktori Proyek
 
-- **API Base URL**: `https://api.hkmseberangbersatu.com/`
-- **Admin Assets Base URL**: `https://admin.hkmseberangbersatu.com/`
-- **Website Resmi**: [https://wakafcorner.com/](https://wakafcorner.com/)
-- **Customer Service Email**: `cs@wakafcorner.com`
+```text
+wakafcorner/
+├── app/
+│   ├── build.gradle                   # Konfigurasi dependensi & build variants
+│   ├── google-services.json           # Konfigurasi Google Services & Firebase
+│   └── src/
+│       └── main/
+│           ├── AndroidManifest.xml    # Deklarasi izin & komponen aplikasi
+│           ├── java/
+│           │   └── com/wakafcorner/pro/
+│           │       ├── AwalActivity/         # Halaman splash & landing
+│           │       ├── LoginActivity/        # Halaman autentikasi masuk
+│           │       ├── DaftarActivity/       # Halaman pendaftaran
+│           │       ├── MainActivity/         # Activity navigasi utama
+│           │       ├── MenuActivity/         # Fragment Home, Akun, Bonus, Produk, Inbox
+│           │       ├── DepositActivity/      # Fitur Isi Saldo & Payment Gateway
+│           │       ├── TransferActivity/     # Fitur Transfer Bank & Sesama
+│           │       ├── EmailVerifikasiActivity/ # Verifikasi email OTP
+│           │       └── Utility/              # Server, Session, Bearer, PaymentGatewayHelper
+│           └── res/
+│               ├── drawable/          # Gambar, ikon, & logo resmi Wakafcorner
+│               ├── layout/            # Layout XML tampilan aplikasi
+│               └── values/            # Color palette, strings, & styles
+├── gradle.properties                 # Konfigurasi endpoint API & URL backend
+├── settings.gradle                   # Konfigurasi modul Gradle
+└── README.md                         # Dokumentasi resmi proyek
+```
 
 ---
 
-## 🚀 Cara Menjalankan Proyek
+## 🛠️ Teknologi & Dependensi Utama
 
-### Syarat Perangkat Lunak
-- **Android Studio**: Koala / Ladybug / 2024.1+
-- **JDK**: Java Development Kit 17 atau 21
+| Library / Tools | Versi | Kegunaan |
+| :--- | :--- | :--- |
+| **AndroidX AppCompat** | `1.7.1` | Komponen dasar UI & kompatibilitas backward |
+| **Material Components** | `1.13.0` | Material Design cards, buttons, & bottomsheets |
+| **Volley** | `1.2.1` | HTTP networking library & JSON parsing |
+| **Firebase Crashlytics & Messaging** | `20.0.3` / `25.0.1` | Analytics, crash reporting, & push notifications |
+| **Chrome Custom Tabs** | `1.9.0` | In-app browser aman untuk Payment Gateway |
+| **Biometric API** | `1.1.0` | Otentikasi sidik jari lokal |
+| **Picasso / Glide** | `5.0.5` | Pemuatan & caching gambar produk/banner |
+| **Shimmer Android** | `0.5.0` | Skeleton loading effect |
+| **iTextPDF** | `5.5.13.4` | Generator struk bukti bayar format PDF |
+| **RootBeer** | `0.1.1` | Deteksi keamanan perangkat ter-root |
 
-### Langkah Langkah Build
-1. Clone repository ini:
+---
+
+## 🌐 Konfigurasi Server & Network Security
+
+Endpoint API dikonfigurasi melalui `gradle.properties` dan dibungkus di `Server.java`:
+
+- **Domain API Utama**: `https://api.hkmseberangbersatu.com/`
+- **Domain Admin & Assets**: `https://admin.hkmseberangbersatu.com/`
+- **Official Website**: [https://wakafcorner.com/](https://wakafcorner.com/)
+- **Email Customer Service**: `cs@wakafcorner.com`
+
+---
+
+## 🚀 Panduan Jalankan Proyek (Build & Run)
+
+### Requirements
+- **Android Studio**: Koala, Ladybug, atau lebih baru.
+- **JDK**: Java Development Kit 17 atau 21.
+
+### Langkah-Langkah:
+1. **Clone Repository**:
    ```bash
    git clone https://github.com/wakafcorner-code/wakafcornerapp.git
    ```
-2. Buka folder `wakafcorner` menggunakan Android Studio.
-3. Tunggu proses **Gradle Sync** hingga selesai.
-4. Jalankan aplikasi pada Emulator atau Perangkat Android fisik melalui perintah **Run (Shift + F10)**.
+2. **Buka Proyek**: Buka folder `wakafcorner` di Android Studio.
+3. **Sync Gradle**: Biarkan Android Studio mengunduh seluruh dependensi hingga selesai (*Gradle Sync*).
+4. **Jalankan Aplikasi**: Pilih perangkat Emulator atau Device Fisik, lalu tekan **Run (Shift + F10)**.
 
-### Build APK / AAB via CLI
+### Perintah Build Terminal (Gradle CLI)
 ```bash
-# Build APK Debug
+# Kompilasi APK Debug
 ./gradlew assembleDebug
 
-# Build APK Release
+# Kompilasi APK Release
 ./gradlew assembleRelease
 ```
 
 ---
 
-## 🏢 Hak Cipta & Pengembang
+## 📄 Lisensi & Hak Cipta
 
-Aplikasi ini dikembangkan dan dikelola secara resmi oleh:
+Dikelola dan dikembangkan secara resmi oleh:  
 **PT WAKAFCORNER DIGITAL SOLUTION**  
-Website: [www.wakafcorner.com](https://www.wakafcorner.com)
+Website: [www.wakafcorner.com](https://www.wakafcorner.com)  
+Email Support: `cs@wakafcorner.com`
