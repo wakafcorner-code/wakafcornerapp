@@ -1,0 +1,434 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent" android:id="@+id/activity_root">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="top"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:id="@+id/linear_background"
+                android:layout_width="match_parent"
+                android:layout_height="190dp"
+                android:background="@color/biru"
+                android:orientation="horizontal" />
+
+            <ImageView
+                android:layout_width="200dp"
+                android:layout_height="120dp"
+                android:layout_gravity="top|right"
+                android:background="@drawable/ic_batik" />
+
+            <LinearLayout
+                android:id="@+id/linear_toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <!--TOOLBAR-->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:background="@android:color/transparent"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginLeft="15dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="200dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="left|center"
+                            android:layout_marginTop="2dp"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/bold"
+                            android:gravity="left"
+                            android:maxLines="1"
+                            android:text="Bonus"
+                            android:textColor="@color/putih"
+                            android:textScaleX="1"
+                            android:textSize="20dp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_marginLeft="10dp"
+                        android:layout_marginRight="15dp"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:id="@+id/linear_tipe"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:background="@drawable/rounded_riwayat"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="10dp"
+                                android:layout_marginTop="6dp"
+                                android:layout_marginRight="10dp"
+                                android:layout_marginBottom="6dp"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/txt_mst_user_tipe"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:layout_marginBottom="-4dp"
+                                    android:ellipsize="end"
+                                    android:fontFamily="@font/bold"
+                                    android:gravity="center"
+                                    android:maxLines="1"
+                                    android:text=""
+                                    android:textColor="@color/biru"
+                                    android:textSize="14dp"
+                                    android:visibility="visible" />
+                            </LinearLayout>
+
+
+                        </LinearLayout>
+                    </LinearLayout>
+
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/regular"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:text="Kamu mendapatkan"
+                        android:textColor="@color/putih"
+                        android:textScaleX="1"
+                        android:textSize="10dp" />
+                    <TextView
+                        android:id="@+id/txt_mst_user_referal_bonus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/bold"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/putih"
+                        android:textScaleX="1"
+                        android:textSize="22dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="-5dp"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/regular"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:text="Per transaksi dari downline"
+                        android:textColor="@color/putih"
+                        android:textScaleX="1"
+                        android:textSize="12dp" />
+
+                    <LinearLayout
+                        android:id="@+id/linear_bagikan"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="5dp"
+                        android:background="@drawable/rounded_riwayat"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="15dp"
+                            android:layout_marginTop="6dp"
+                            android:layout_marginRight="15dp"
+                            android:layout_marginBottom="6dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/txt_mst_user_referal_kode"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="left|center"
+                                android:layout_marginBottom="-2dp"
+                                android:ellipsize="end"
+                                android:fontFamily="@font/bold"
+                                android:maxLines="1"
+                                android:text=""
+                                android:textColor="@color/biru"
+                                android:textSize="14dp"
+                                android:visibility="visible" />
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                android:layout_marginLeft="10dp"
+                                android:background="@drawable/ic_bonus_bagikan" />
+                        </LinearLayout>
+
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </FrameLayout>
+
+
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/swipe_bonus"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <androidx.core.widget.NestedScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@android:color/transparent"
+                        android:orientation="vertical">
+
+                        <!--SECTION BONUS-->
+                        <LinearLayout
+                            android:id="@+id/linear_bonus"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:visibility="visible">
+
+                            <!--SECTION LOADING BONUS-->
+                            <LinearLayout
+                                android:id="@+id/linear_loading_bonus"
+                                android:layout_width="match_parent"
+                                android:layout_height="220dp"
+                                android:layout_marginTop="15dp"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:visibility="visible">
+
+                                <ProgressBar
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="match_parent"
+                                    android:layout_gravity="center"
+                                    android:foregroundGravity="center"
+                                    android:indeterminateDrawable="@drawable/ic_loading"
+                                    android:visibility="visible" />
+                            </LinearLayout>
+
+                            <!--SECTION KOSONG-->
+                            <LinearLayout
+                                android:id="@+id/linear_kosong_bonus"
+                                android:layout_width="match_parent"
+                                android:layout_height="220dp"
+                                android:layout_gravity="center"
+                                android:layout_marginTop="15dp"
+                                android:layout_marginLeft="15dp"
+                                android:layout_marginRight="15dp"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:visibility="gone">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:layout_marginTop="2dp"
+                                    android:fontFamily="@font/regular"
+                                    android:gravity="center"
+                                    android:text="Data tidak ada\nCoba refresh halaman"
+                                    android:textColor="@color/hitam"
+                                    android:textScaleX="1"
+                                    android:textSize="14dp" />
+                            </LinearLayout>
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/recyclerview_bonus"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="10dp"
+                                android:layout_marginTop="15dp"
+                                android:layout_marginRight="10dp"
+                                android:visibility="gone" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="15dp"
+                                android:layout_marginTop="15dp"
+                                android:layout_marginRight="15dp"
+                                android:background="@drawable/rounded_notasi"
+                                android:orientation="horizontal"
+                                android:visibility="visible">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:layout_marginLeft="15dp"
+                                    android:layout_marginTop="10dp"
+                                    android:layout_marginRight="15dp"
+                                    android:layout_marginBottom="10dp"
+                                    android:background="@android:color/transparent"
+                                    android:fontFamily="@font/light"
+                                    android:gravity="center"
+                                    android:text="Ambil bonus tertinggi, dapatkan penambahan poin terbesar dari setiap transaksi yang dilakukan oleh downline/orang yang menggunakan kode referal kamu"
+                                    android:textColor="@color/hitam"
+                                    android:textSize="11dp" />
+
+
+                            </LinearLayout>
+
+                            <!--PEMBATAS-->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_marginTop="15dp"
+                                android:orientation="vertical">
+
+                                <View
+                                    android:layout_width="match_parent"
+                                    android:layout_height="9dp"
+                                    android:layout_gravity="center"
+                                    android:background="@color/abuabu" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+
+
+                        <!--SECTION LEADERBOARD-->
+                        <LinearLayout
+                            android:id="@+id/linear_leaderboard"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="15dp"
+                            android:layout_marginBottom="100dp"
+                            android:orientation="vertical"
+                            android:visibility="visible">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="15dp"
+                                android:layout_marginRight="15dp"
+                                android:fontFamily="@font/bold"
+                                android:text="Leaderboard"
+                                android:textColor="@color/hitam"
+                                android:textSize="14dp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="15dp"
+                                android:layout_marginTop="-5dp"
+                                android:layout_marginRight="15dp"
+                                android:fontFamily="@font/regular"
+                                android:text="10 Pengguna dengan jumlah poin tertinggi hingga saat ini"
+                                android:textColor="@color/hitam"
+                                android:textSize="12dp" />
+
+                            <!--SECTION LOADING BONUS-->
+                            <LinearLayout
+                                android:id="@+id/linear_loading_leaderboard"
+                                android:layout_width="match_parent"
+                                android:layout_height="210dp"
+                                android:layout_marginTop="15dp"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:visibility="gone">
+
+                                <ProgressBar
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="match_parent"
+                                    android:layout_gravity="center"
+                                    android:foregroundGravity="center"
+                                    android:indeterminateDrawable="@drawable/ic_loading"
+                                    android:visibility="visible" />
+
+                            </LinearLayout>
+
+                            <!--SECTION KOSONG-->
+                            <LinearLayout
+                                android:id="@+id/linear_kosong_leaderboard"
+                                android:layout_width="match_parent"
+                                android:layout_height="220dp"
+                                android:layout_gravity="center"
+                                android:layout_marginTop="15dp"
+                                android:layout_marginLeft="15dp"
+                                android:layout_marginRight="15dp"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:visibility="gone">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:layout_marginTop="2dp"
+                                    android:fontFamily="@font/regular"
+                                    android:gravity="center"
+                                    android:text="Data tidak ada\nCoba refresh halaman"
+                                    android:textColor="@color/hitam"
+                                    android:textScaleX="1"
+                                    android:textSize="14dp" />
+                            </LinearLayout>
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/recyclerview_leaderboard"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:visibility="visible" />
+
+                        </LinearLayout>
+
+
+                    </LinearLayout>
+
+                </androidx.core.widget.NestedScrollView>
+            </LinearLayout>
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+
+    </LinearLayout>
+
+</RelativeLayout>

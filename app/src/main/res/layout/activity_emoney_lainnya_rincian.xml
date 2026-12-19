@@ -1,0 +1,606 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent" android:id="@+id/activity_root">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="top"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:id="@+id/linear_background"
+                android:layout_width="match_parent"
+                android:layout_height="130dp"
+                android:background="@color/biru"
+                android:orientation="horizontal" />
+
+            <ImageView
+                android:layout_width="200dp"
+                android:layout_height="120dp"
+                android:layout_gravity="top|right"
+                android:background="@drawable/ic_batik" />
+
+            <LinearLayout
+                android:id="@+id/linear_toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <!--TOOLBAR-->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:background="@android:color/transparent"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:id="@+id/linear_tutup"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/circle_putih"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/ic_tutup" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/bold"
+                            android:gravity="center"
+                            android:text="Rincian"
+                            android:textColor="@color/putih"
+                            android:textScaleX="1"
+                            android:textSize="20dp" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </FrameLayout>
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <androidx.core.widget.NestedScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <!--SECTION RINCIAN-->
+                <LinearLayout
+                    android:id="@+id/linear_rincian"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="15dp"
+                    android:orientation="vertical"
+                    android:visibility="visible">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="15dp"
+                            android:layout_marginRight="15dp"
+                            android:fontFamily="@font/bold"
+                            android:text="Rincian pembelian"
+                            android:textColor="@color/hitam"
+                            android:textSize="14dp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="7dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="left|top"
+                                android:layout_marginLeft="15dp"
+                                android:layout_marginRight="15dp"
+                                android:fontFamily="@font/light"
+                                android:gravity="left|center"
+                                android:text="Kategori"
+                                android:textColor="@color/hitam"
+                                android:textSize="12dp" />
+
+                            <TextView
+                                android:id="@+id/txt_trx_emoney_lainnya_kategori"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="right|top"
+                                android:layout_marginLeft="15dp"
+                                android:layout_marginRight="15dp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/light"
+                                android:gravity="right|top"
+                                android:text=""
+                                android:textColor="@color/hitam"
+                                android:textIsSelectable="true"
+                                android:textSize="12dp" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="7dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="left|top"
+                                android:layout_marginLeft="15dp"
+                                android:layout_marginRight="15dp"
+                                android:fontFamily="@font/light"
+                                android:gravity="left|center"
+                                android:text="Nomor"
+                                android:textColor="@color/hitam"
+                                android:textSize="12dp" />
+
+                            <TextView
+                                android:id="@+id/txt_trx_emoney_lainnya_nomor"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="right|top"
+                                android:layout_marginLeft="15dp"
+                                android:layout_marginRight="15dp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/light"
+                                android:gravity="right|top"
+                                android:text=""
+                                android:textColor="@color/hitam"
+                                android:textIsSelectable="true"
+                                android:textSize="12dp" />
+
+                        </LinearLayout>
+
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="7dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="left|top"
+                                android:layout_marginLeft="15dp"
+                                android:layout_marginRight="15dp"
+                                android:fontFamily="@font/light"
+                                android:gravity="left|center"
+                                android:text="Nama"
+                                android:textColor="@color/hitam"
+                                android:textSize="12dp" />
+
+                            <TextView
+                                android:id="@+id/txt_trx_emoney_lainnya_nama"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="right|top"
+                                android:layout_marginLeft="15dp"
+                                android:layout_marginRight="15dp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/light"
+                                android:gravity="right|top"
+                                android:text=""
+                                android:textColor="@color/hitam"
+                                android:textIsSelectable="true"
+                                android:textSize="12dp" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/linear_pelanggan_nama"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="7dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="left|top"
+                                android:layout_marginLeft="15dp"
+                                android:layout_marginRight="15dp"
+                                android:fontFamily="@font/light"
+                                android:gravity="left|center"
+                                android:text="Nama pelanggan"
+                                android:textColor="@color/hitam"
+                                android:textSize="12dp" />
+
+                            <TextView
+                                android:id="@+id/txt_trx_emoney_lainnya_pelanggan_nama"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="right|top"
+                                android:layout_marginLeft="15dp"
+                                android:layout_marginRight="15dp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/light"
+                                android:gravity="right|top"
+                                android:text=""
+                                android:textColor="@color/hitam"
+                                android:textIsSelectable="true"
+                                android:textSize="12dp" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="7dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="left|top"
+                                android:layout_marginLeft="15dp"
+                                android:layout_marginRight="15dp"
+                                android:fontFamily="@font/light"
+                                android:gravity="left|center"
+                                android:text="Keterangan"
+                                android:textColor="@color/hitam"
+                                android:textSize="12dp" />
+
+                            <TextView
+                                android:id="@+id/txt_trx_emoney_lainnya_keterangan"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="right|top"
+                                android:layout_marginLeft="15dp"
+                                android:layout_marginRight="15dp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/light"
+                                android:gravity="right|top"
+                                android:text=""
+                                android:textColor="@color/hitam"
+                                android:textIsSelectable="true"
+                                android:textSize="12dp" />
+
+                        </LinearLayout>
+
+
+                        <LinearLayout
+                            android:id="@+id/linear_notasi"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="15dp"
+                            android:layout_marginTop="15dp"
+                            android:layout_marginRight="15dp"
+                            android:background="@drawable/rounded_notasi"
+                            android:orientation="horizontal"
+                            android:visibility="gone">
+
+                            <ImageView
+                                android:layout_width="15dp"
+                                android:layout_height="15dp"
+                                android:layout_gravity="top"
+                                android:layout_marginLeft="10dp"
+                                android:layout_marginTop="12dp"
+                                android:layout_marginRight="5dp"
+                                android:background="@drawable/ic_notasi" />
+
+                            <TextView
+                                android:id="@+id/txt_trx_emoney_lainnya_notasi"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="left|top"
+                                android:layout_marginLeft="5dp"
+                                android:layout_marginTop="10dp"
+                                android:layout_marginRight="5dp"
+                                android:layout_marginBottom="10dp"
+                                android:background="@android:color/transparent"
+                                android:fontFamily="@font/light"
+                                android:gravity="left|top"
+                                android:text="Biaya admin sudah termasuk pajak 11% dan biaya penanganan transaksi hingga sukses. Saldo kamu akan bertambah sesuai pada kolom jumlah diatas."
+                                android:textColor="@color/hitam"
+                                android:textSize="11dp" />
+
+
+                        </LinearLayout>
+
+
+                        <!--PEMBATAS-->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginTop="15dp"
+                            android:layout_marginBottom="15dp"
+                            android:orientation="vertical">
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="9dp"
+                                android:layout_gravity="center"
+                                android:background="@color/abuabu" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="15dp"
+                            android:layout_marginRight="15dp"
+                            android:fontFamily="@font/bold"
+                            android:text="Bonus"
+                            android:textColor="@color/hitam"
+                            android:textSize="14dp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="7dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="left|top"
+                                android:layout_marginLeft="15dp"
+                                android:layout_marginRight="15dp"
+                                android:fontFamily="@font/light"
+                                android:gravity="left|center"
+                                android:text="Poin"
+                                android:textColor="@color/hitam"
+                                android:textSize="12dp" />
+
+                            <TextView
+                                android:id="@+id/txt_trx_emoney_lainnya_poin"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="right|top"
+                                android:layout_marginLeft="15dp"
+                                android:layout_marginRight="15dp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/light"
+                                android:gravity="right|top"
+                                android:text=""
+                                android:textColor="@color/hitam"
+                                android:textIsSelectable="true"
+                                android:textSize="12dp" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="15dp"
+                            android:layout_marginTop="15dp"
+                            android:layout_marginRight="15dp"
+                            android:background="@drawable/rounded_notasi"
+                            android:orientation="horizontal">
+
+
+                            <TextView
+                                android:id="@+id/txt_poin"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_marginLeft="5dp"
+                                android:layout_marginTop="10dp"
+                                android:layout_marginRight="5dp"
+                                android:layout_marginBottom="10dp"
+                                android:background="@android:color/transparent"
+                                android:fontFamily="@font/light"
+                                android:gravity="center"
+                                android:text="Point akan masuk apabila transaksi sukses"
+                                android:textColor="@color/hitam"
+                                android:textSize="11dp" />
+
+
+                        </LinearLayout>
+
+
+                        <!--PEMBATAS-->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginTop="15dp"
+                            android:layout_marginBottom="15dp"
+                            android:orientation="vertical">
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="9dp"
+                                android:layout_gravity="center"
+                                android:background="@color/abuabu" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="15dp"
+                            android:layout_marginRight="15dp"
+                            android:fontFamily="@font/bold"
+                            android:text="Pembayaran"
+                            android:textColor="@color/hitam"
+                            android:textSize="14dp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="7dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="left|top"
+                                android:layout_marginLeft="15dp"
+                                android:layout_marginRight="15dp"
+                                android:fontFamily="@font/light"
+                                android:gravity="left|top"
+                                android:text="Harga"
+                                android:textColor="@color/hitam"
+                                android:textSize="12dp" />
+
+                            <TextView
+                                android:id="@+id/txt_trx_emoney_lainnya_harga"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="right|top"
+                                android:layout_marginLeft="15dp"
+                                android:layout_marginRight="15dp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/light"
+                                android:gravity="right|top"
+                                android:text=""
+                                android:textColor="@color/hitam"
+                                android:textIsSelectable="true"
+                                android:textSize="12dp" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="7dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="left|top"
+                                android:layout_marginLeft="15dp"
+                                android:layout_marginRight="15dp"
+                                android:fontFamily="@font/light"
+                                android:gravity="left|top"
+                                android:text="Admin"
+                                android:textColor="@color/hitam"
+                                android:textSize="12dp" />
+
+                            <TextView
+                                android:id="@+id/txt_trx_emoney_lainnya_admin"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="right|top"
+                                android:layout_marginLeft="15dp"
+                                android:layout_marginRight="15dp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/light"
+                                android:gravity="right|top"
+                                android:text=""
+                                android:textColor="@color/hitam"
+                                android:textIsSelectable="true"
+                                android:textSize="12dp" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="7dp"
+                            android:layout_marginBottom="200dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="left|top"
+                                android:layout_marginLeft="15dp"
+                                android:layout_marginRight="15dp"
+                                android:fontFamily="@font/semibold"
+                                android:gravity="left|top"
+                                android:text="Total bayar"
+                                android:textColor="@color/hitam"
+                                android:textSize="12dp" />
+
+                            <TextView
+                                android:id="@+id/txt_trx_emoney_lainnya_total"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="right|top"
+                                android:layout_marginLeft="15dp"
+                                android:layout_marginRight="15dp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/semibold"
+                                android:gravity="right|top"
+                                android:text=""
+                                android:textColor="@color/hitam"
+                                android:textIsSelectable="true"
+                                android:textSize="12dp" />
+
+                        </LinearLayout>
+
+
+                    </LinearLayout>
+
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+        </LinearLayout>
+
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_gravity="bottom"
+        android:clickable="false"
+        android:gravity="bottom"
+        android:orientation="vertical">
+
+        <ProgressBar
+            android:id="@+id/pgr_loading"
+            android:layout_width="wrap_content"
+            android:layout_height="50dp"
+            android:layout_gravity="center"
+            android:layout_margin="15dp"
+            android:foregroundGravity="center"
+            android:indeterminateDrawable="@drawable/ic_loading"
+            android:visibility="gone" />
+
+        <ng.max.slideview.SlideView
+            android:id="@+id/btn_transaksi"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_margin="15dp"
+            android:visibility="visible"
+            app:sv_animateSlideText="true"
+            app:sv_buttonBackgroundColor="@color/biru"
+            app:sv_buttonImage="@drawable/ic_transaksi_slide"
+            app:sv_buttonImageDisabled="@drawable/ic_transaksi_slide"
+            app:sv_reverseSlide="false"
+            app:sv_slideBackgroundColor="@color/hijau_gelap"
+            app:sv_slideText="Geser untuk melakukan transaksi"
+            app:sv_slideTextColor="@color/putih"
+            app:sv_slideTextSize="12dp"
+            app:sv_strokeColor="@color/hijau_gelap" />
+    </LinearLayout>
+
+</RelativeLayout>

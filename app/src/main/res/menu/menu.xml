@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/home"
+        android:title="Home"
+        android:icon="@drawable/ic_menu_home"/>
+    <item
+        android:id="@+id/bonus"
+        android:title="Bonus"
+        android:icon="@drawable/ic_menu_bonus"/>
+    <item
+        android:id="@+id/produk"
+        android:title="Lapak UMKM"
+        android:icon="@drawable/ic_menu_produk"/>
+
+    <item
+        android:id="@+id/inbox"
+        android:title="Inbox"
+        android:icon="@drawable/ic_menu_inbox"/>
+
+    <item
+        android:id="@+id/akun"
+        android:title="Akun"
+        android:icon="@drawable/ic_menu_akun"/>
+</menu>

@@ -1,0 +1,921 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/activity_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="top"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:id="@+id/linear_background"
+                android:layout_width="match_parent"
+                android:layout_height="170dp"
+                android:background="@color/biru"
+                android:orientation="horizontal" />
+
+            <ImageView
+                android:layout_width="200dp"
+                android:layout_height="120dp"
+                android:layout_gravity="top|right"
+                android:background="@drawable/ic_batik" />
+
+            <LinearLayout
+                android:id="@+id/linear_toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!--TOOLBAR-->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:background="@android:color/transparent"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/linear_tutup"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/ic_arrow_back" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginRight="10dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/txt_judul"
+                            android:layout_width="200dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="left|center"
+                            android:layout_marginTop="2dp"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/bold"
+                            android:gravity="left"
+                            android:maxLines="1"
+                            android:text="Upgrade Akun"
+                            android:textColor="@color/putih"
+                            android:textScaleX="1"
+                            android:textSize="20dp" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!--MASUKKAN-->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@android:color/transparent">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="15dp"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginRight="15dp"
+                        android:layout_marginBottom="5dp"
+                        android:layout_weight="0.1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:cardBackgroundColor="@color/putih"
+                        app:cardCornerRadius="15dp"
+                        app:cardElevation="2dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@android:color/transparent"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="15dp"
+                                android:layout_marginTop="10dp"
+                                android:layout_marginRight="15dp"
+                                android:background="@android:color/transparent"
+                                android:fontFamily="@font/bold"
+                                android:gravity="left|top"
+                                android:text="Verifikasi Identitas"
+                                android:textColor="@color/hitam"
+                                android:textSize="14dp" />
+
+                            <TextView
+                                android:id="@+id/txt_keterangan"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="15dp"
+                                android:layout_marginTop="-5dp"
+                                android:layout_marginRight="15dp"
+                                android:background="@android:color/transparent"
+                                android:fontFamily="@font/light"
+                                android:gravity="left|top"
+                                android:text="Ambil foto kartu identitas dan wajah"
+                                android:textColor="@color/hitam"
+                                android:textSize="10dp" />
+
+
+                            <LinearLayout
+                                android:id="@+id/linear_notasi"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="15dp"
+                                android:layout_marginTop="10dp"
+                                android:layout_marginRight="15dp"
+                                android:layout_marginBottom="15dp"
+                                android:background="@drawable/rounded_notasi"
+                                android:orientation="horizontal"
+                                android:visibility="visible">
+
+                                <ImageView
+                                    android:layout_width="15dp"
+                                    android:layout_height="15dp"
+                                    android:layout_gravity="top"
+                                    android:layout_marginLeft="10dp"
+                                    android:layout_marginTop="12dp"
+                                    android:layout_marginRight="5dp"
+                                    android:background="@drawable/ic_notasi" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="left|top"
+                                    android:layout_marginLeft="5dp"
+                                    android:layout_marginTop="10dp"
+                                    android:layout_marginRight="5dp"
+                                    android:layout_marginBottom="10dp"
+                                    android:background="@android:color/transparent"
+                                    android:fontFamily="@font/light"
+                                    android:gravity="left|top"
+                                    android:text="Foto identitas harus terlihat jelas, lepas kacamata, topi dan atribut lain saat pengenalan wajah!"
+                                    android:textColor="@color/hitam"
+                                    android:textSize="11dp" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/linear_pesan_kyc"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="15dp"
+                                android:layout_marginTop="0dp"
+                                android:layout_marginRight="15dp"
+                                android:layout_marginBottom="15dp"
+                                android:background="@drawable/rounded_notasi"
+                                android:orientation="horizontal"
+                                android:visibility="gone">
+
+                                <ImageView
+                                    android:layout_width="15dp"
+                                    android:layout_height="15dp"
+                                    android:layout_gravity="top"
+                                    android:layout_marginLeft="10dp"
+                                    android:layout_marginTop="12dp"
+                                    android:layout_marginRight="5dp"
+                                    android:background="@drawable/ic_notasi" />
+
+                                <TextView
+                                    android:id="@+id/txt_pesan_kyc"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="left|top"
+                                    android:layout_marginLeft="5dp"
+                                    android:layout_marginTop="10dp"
+                                    android:layout_marginRight="5dp"
+                                    android:layout_marginBottom="10dp"
+                                    android:background="@android:color/transparent"
+                                    android:fontFamily="@font/light"
+                                    android:gravity="left|top"
+                                    android:text=""
+                                    android:textColor="@color/hitam"
+                                    android:textSize="11dp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+
+                    </androidx.cardview.widget.CardView>
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </FrameLayout>
+
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/swipe_detail"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <LinearLayout
+                    android:id="@+id/linear_kyc_status"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:id="@+id/img_kyc_pending"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/img_kyc_proses" />
+
+                    <ImageView
+                        android:id="@+id/img_kyc_sukses"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/img_kyc_sukses" />
+
+                    <TextView
+                        android:id="@+id/txt_kyc_deskripsi"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="20dp"
+                        android:fontFamily="@font/regular"
+                        android:gravity="center"
+                        android:text=""
+                        android:textColor="@color/hitam"
+                        android:textScaleX="1"
+                        android:textSize="14dp" />
+                </LinearLayout>
+
+                <androidx.core.widget.NestedScrollView
+                    android:id="@+id/scroll_input_kyc"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginBottom="5dp"
+                    android:visibility="gone">
+
+                    <!--PILIHAN-->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@android:color/transparent">
+
+                            <androidx.cardview.widget.CardView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="15dp"
+                                android:layout_marginTop="5dp"
+                                android:layout_marginRight="15dp"
+                                android:layout_marginBottom="5dp"
+                                android:layout_weight="0.1"
+                                android:clickable="true"
+                                android:focusable="true"
+                                app:cardBackgroundColor="@color/putih"
+                                app:cardCornerRadius="15dp"
+                                app:cardElevation="2dp">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:background="@android:color/transparent"
+                                    android:orientation="vertical">
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginLeft="15dp"
+                                        android:layout_marginTop="10dp"
+                                        android:layout_marginRight="15dp"
+                                        android:background="@android:color/transparent"
+                                        android:gravity="center_vertical"
+                                        android:orientation="horizontal">
+
+                                        <!-- Teks di sebelah kiri -->
+                                        <LinearLayout
+                                            android:layout_width="0dp"
+                                            android:layout_height="wrap_content"
+                                            android:layout_weight="1"
+                                            android:background="@android:color/transparent"
+                                            android:orientation="vertical">
+
+                                            <TextView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:background="@android:color/transparent"
+                                                android:fontFamily="@font/bold"
+                                                android:gravity="left|top"
+                                                android:text="Foto KTP"
+                                                android:textColor="@color/hitam"
+                                                android:textSize="14dp" />
+
+                                            <TextView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_marginTop="-5dp"
+                                                android:background="@android:color/transparent"
+                                                android:fontFamily="@font/light"
+                                                android:gravity="left|top"
+                                                android:text="* Foto kartu identitas harus terlihat jelas dan dapat dibaca"
+                                                android:textColor="@color/hitam"
+                                                android:textSize="10dp" />
+                                        </LinearLayout>
+
+                                        <!-- Tombol loading di sebelah kanan -->
+                                        <ImageView
+                                            android:id="@+id/btn_ulangi_ktp"
+                                            android:layout_width="30dp"
+                                            android:layout_height="30dp"
+                                            android:layout_marginLeft="8dp"
+                                            android:src="@drawable/ic_ulangi"
+                                            android:visibility="gone" />
+                                    </LinearLayout>
+
+
+                                    <!-- Container dua gambar: kiri (contoh), kanan (hasil) -->
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_margin="15dp"
+                                        android:background="@android:color/transparent"
+                                        android:gravity="center"
+                                        android:orientation="horizontal"
+                                        android:weightSum="2">
+
+                                        <!-- Contoh KTP -->
+                                        <LinearLayout
+                                            android:layout_width="0dp"
+                                            android:layout_height="200dp"
+                                            android:layout_marginRight="3dp"
+                                            android:layout_weight="1"
+                                            android:background="@drawable/rounded_notasi"
+                                            android:gravity="center"
+                                            android:orientation="vertical">
+
+                                            <ImageView
+                                                android:layout_width="match_parent"
+                                                android:layout_height="match_parent"
+                                                android:layout_marginLeft="10dp"
+                                                android:layout_marginTop="10dp"
+                                                android:layout_marginRight="10dp"
+                                                android:layout_marginBottom="10dp"
+                                                android:contentDescription="Contoh Foto KTP"
+                                                android:scaleType="fitCenter"
+                                                android:src="@drawable/ex_foto_ktp" />
+                                        </LinearLayout>
+
+                                        <!-- Hasil Foto KTP -->
+                                        <LinearLayout
+                                            android:layout_width="0dp"
+                                            android:layout_height="200dp"
+                                            android:layout_marginLeft="3dp"
+                                            android:layout_weight="1"
+                                            android:background="@drawable/rounded_notasi"
+                                            android:gravity="center"
+                                            android:orientation="vertical">
+
+                                            <ImageView
+                                                android:id="@+id/get_identity_card"
+                                                android:layout_width="50dp"
+                                                android:layout_height="50dp"
+                                                android:contentDescription="Ambil Foto KTP"
+                                                android:gravity="center"
+                                                android:src="@drawable/ic_kamera"
+                                                android:visibility="visible" />
+
+                                            <TextView
+                                                android:id="@+id/txt_identity_card"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_marginTop="10dp"
+                                                android:fontFamily="@font/light"
+                                                android:text="Klik untuk mengambil"
+                                                android:textColor="@color/hitam"
+                                                android:textSize="10dp"
+                                                android:visibility="visible" />
+
+                                            <ImageView
+                                                android:id="@+id/result_identity_card"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="match_parent"
+                                                android:layout_marginLeft="10dp"
+                                                android:layout_marginTop="10dp"
+                                                android:layout_marginRight="10dp"
+                                                android:layout_marginBottom="10dp"
+                                                android:contentDescription="Contoh Foto KTP"
+                                                android:scaleType="fitCenter"
+                                                android:src="@drawable/ic_kamera"
+                                                android:visibility="gone" />
+                                        </LinearLayout>
+
+                                    </LinearLayout>
+
+
+                                </LinearLayout>
+
+
+                            </androidx.cardview.widget.CardView>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:background="@android:color/transparent">
+
+                            <androidx.cardview.widget.CardView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="15dp"
+                                android:layout_marginTop="5dp"
+                                android:layout_marginRight="15dp"
+                                android:layout_marginBottom="5dp"
+                                android:layout_weight="0.1"
+                                android:clickable="true"
+                                android:focusable="true"
+                                app:cardBackgroundColor="@color/putih"
+                                app:cardCornerRadius="15dp"
+                                app:cardElevation="2dp">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:background="@android:color/transparent"
+                                    android:orientation="vertical">
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginLeft="15dp"
+                                        android:layout_marginTop="10dp"
+                                        android:layout_marginRight="15dp"
+                                        android:background="@android:color/transparent"
+                                        android:gravity="center_vertical"
+                                        android:orientation="horizontal">
+
+                                        <!-- Teks di sebelah kiri -->
+                                        <LinearLayout
+                                            android:layout_width="0dp"
+                                            android:layout_height="wrap_content"
+                                            android:layout_weight="1"
+                                            android:background="@android:color/transparent"
+                                            android:orientation="vertical">
+
+                                            <TextView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:background="@android:color/transparent"
+                                                android:fontFamily="@font/bold"
+                                                android:gravity="left|top"
+                                                android:text="Foto Wajah"
+                                                android:textColor="@color/hitam"
+                                                android:textSize="14dp" />
+
+                                            <TextView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_marginTop="-5dp"
+                                                android:background="@android:color/transparent"
+                                                android:fontFamily="@font/light"
+                                                android:gravity="left|top"
+                                                android:text="* Foto wajah terlihat jelas tidak ditutupi aksesoris apapun"
+                                                android:textColor="@color/hitam"
+                                                android:textSize="10dp" />
+                                        </LinearLayout>
+
+                                        <!-- Tombol loading di sebelah kanan -->
+                                        <ImageView
+                                            android:id="@+id/btn_ulangi_wajah"
+                                            android:layout_width="30dp"
+                                            android:layout_height="30dp"
+                                            android:layout_marginLeft="8dp"
+                                            android:src="@drawable/ic_ulangi"
+                                            android:visibility="gone" />
+                                    </LinearLayout>
+
+                                    <!-- Container dua gambar: kiri (contoh), kanan (hasil) -->
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_margin="15dp"
+                                        android:background="@android:color/transparent"
+                                        android:gravity="center"
+                                        android:orientation="horizontal"
+                                        android:weightSum="2">
+
+                                        <!-- Contoh Wajah-->
+                                        <LinearLayout
+                                            android:layout_width="0dp"
+                                            android:layout_height="200dp"
+                                            android:layout_marginRight="3dp"
+                                            android:layout_weight="1"
+                                            android:background="@drawable/rounded_notasi"
+                                            android:gravity="center"
+                                            android:orientation="vertical">
+
+                                            <ImageView
+                                                android:layout_width="match_parent"
+                                                android:layout_height="match_parent"
+                                                android:layout_marginLeft="10dp"
+                                                android:layout_marginTop="10dp"
+                                                android:layout_marginRight="10dp"
+                                                android:layout_marginBottom="10dp"
+                                                android:contentDescription="Contoh Foto KTP"
+                                                android:scaleType="fitCenter"
+                                                android:src="@drawable/ex_foto_wajah" />
+                                        </LinearLayout>
+
+                                        <!-- Hasil Foto Wajah-->
+                                        <LinearLayout
+                                            android:layout_width="0dp"
+                                            android:layout_height="200dp"
+                                            android:layout_marginLeft="3dp"
+                                            android:layout_weight="1"
+                                            android:background="@drawable/rounded_notasi"
+                                            android:gravity="center"
+                                            android:orientation="vertical">
+
+                                            <ImageView
+                                                android:id="@+id/get_face"
+                                                android:layout_width="50dp"
+                                                android:layout_height="50dp"
+                                                android:contentDescription="Ambil Foto KTP"
+                                                android:gravity="center"
+                                                android:src="@drawable/ic_kamera"
+                                                android:visibility="visible" />
+
+                                            <TextView
+                                                android:id="@+id/txt_face"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_marginTop="10dp"
+                                                android:fontFamily="@font/light"
+                                                android:text="Klik untuk mengambil"
+                                                android:textColor="@color/hitam"
+                                                android:textSize="10dp"
+                                                android:visibility="visible" />
+
+                                            <ImageView
+                                                android:id="@+id/result_face"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="match_parent"
+                                                android:layout_marginLeft="10dp"
+                                                android:layout_marginTop="10dp"
+                                                android:layout_marginRight="10dp"
+                                                android:layout_marginBottom="10dp"
+                                                android:contentDescription="Contoh Foto KTP"
+                                                android:scaleType="fitCenter"
+                                                android:src="@drawable/ic_kamera"
+                                                android:visibility="gone" />
+                                        </LinearLayout>
+
+                                    </LinearLayout>
+
+
+                                </LinearLayout>
+
+
+                            </androidx.cardview.widget.CardView>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginBottom="100dp"
+                            android:background="@android:color/transparent">
+
+                            <androidx.cardview.widget.CardView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="15dp"
+                                android:layout_marginTop="5dp"
+                                android:layout_marginRight="15dp"
+                                android:layout_marginBottom="5dp"
+                                android:layout_weight="0.1"
+                                android:clickable="true"
+                                android:focusable="true"
+                                app:cardBackgroundColor="@color/putih"
+                                app:cardCornerRadius="15dp"
+                                app:cardElevation="2dp">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:background="@android:color/transparent"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginLeft="15dp"
+                                        android:layout_marginTop="10dp"
+                                        android:layout_marginRight="15dp"
+                                        android:background="@android:color/transparent"
+                                        android:fontFamily="@font/bold"
+                                        android:gravity="left|top"
+                                        android:text="Data Identitas"
+                                        android:textColor="@color/hitam"
+                                        android:textSize="14dp" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginLeft="15dp"
+                                        android:layout_marginTop="-5dp"
+                                        android:layout_marginRight="15dp"
+                                        android:background="@android:color/transparent"
+                                        android:fontFamily="@font/light"
+                                        android:gravity="left|top"
+                                        android:text="Pastiin data identitas kamu udah benar ya!"
+                                        android:textColor="@color/hitam"
+                                        android:textSize="10dp" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginLeft="15dp"
+                                        android:layout_marginTop="10dp"
+                                        android:layout_marginRight="15dp"
+                                        android:background="@android:color/transparent"
+                                        android:fontFamily="@font/bold"
+                                        android:gravity="left|top"
+                                        android:text="NIK"
+                                        android:textColor="@color/hitam"
+                                        android:textSize="14dp" />
+
+                                    <com.google.android.material.textfield.TextInputLayout
+                                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Rounded"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginLeft="15dp"
+                                        android:layout_marginRight="15dp"
+                                        app:boxBackgroundMode="outline"
+                                        app:boxCornerRadiusBottomEnd="8dp"
+                                        app:boxCornerRadiusBottomStart="8dp"
+                                        app:boxCornerRadiusTopEnd="8dp"
+                                        app:boxCornerRadiusTopStart="8dp"
+                                        app:hintEnabled="false">
+
+                                        <com.google.android.material.textfield.TextInputEditText
+                                            android:id="@+id/input_nik"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="@font/regular"
+                                            android:hint="NIK"
+                                            android:inputType="number"
+                                            android:maxLength="50"
+                                            android:padding="10dp"
+                                            android:textSize="14sp" />
+                                    </com.google.android.material.textfield.TextInputLayout>
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginLeft="15dp"
+                                        android:layout_marginTop="10dp"
+                                        android:layout_marginRight="15dp"
+                                        android:background="@android:color/transparent"
+                                        android:fontFamily="@font/bold"
+                                        android:gravity="left|top"
+                                        android:text="Nama Lengkap"
+                                        android:textColor="@color/hitam"
+                                        android:textSize="14dp" />
+
+                                    <com.google.android.material.textfield.TextInputLayout
+                                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Rounded"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginLeft="15dp"
+                                        android:layout_marginRight="15dp"
+                                        app:boxBackgroundMode="outline"
+                                        app:boxCornerRadiusBottomEnd="8dp"
+                                        app:boxCornerRadiusBottomStart="8dp"
+                                        app:boxCornerRadiusTopEnd="8dp"
+                                        app:boxCornerRadiusTopStart="8dp"
+                                        app:hintEnabled="false">
+
+                                        <com.google.android.material.textfield.TextInputEditText
+                                            android:id="@+id/input_nama_lengkap"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890,~.+-*$%#@!()?/ "
+                                            android:fontFamily="@font/regular"
+                                            android:hint="Nama Lengkap"
+                                            android:maxLength="50"
+                                            android:padding="10dp"
+                                            android:textSize="14sp" />
+                                    </com.google.android.material.textfield.TextInputLayout>
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginLeft="15dp"
+                                        android:layout_marginTop="10dp"
+                                        android:layout_marginRight="15dp"
+                                        android:background="@android:color/transparent"
+                                        android:fontFamily="@font/bold"
+                                        android:gravity="left|top"
+                                        android:text="Tempat Lahir"
+                                        android:textColor="@color/hitam"
+                                        android:textSize="14dp" />
+
+                                    <com.google.android.material.textfield.TextInputLayout
+                                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Rounded"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginLeft="15dp"
+                                        android:layout_marginRight="15dp"
+                                        app:boxBackgroundMode="outline"
+                                        app:boxCornerRadiusBottomEnd="8dp"
+                                        app:boxCornerRadiusBottomStart="8dp"
+                                        app:boxCornerRadiusTopEnd="8dp"
+                                        app:boxCornerRadiusTopStart="8dp"
+                                        app:hintEnabled="false">
+
+                                        <com.google.android.material.textfield.TextInputEditText
+                                            android:id="@+id/input_tempat_lahir"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890,~.+-*$%#@!()?/ "
+                                            android:fontFamily="@font/regular"
+                                            android:hint="Tempat Lahir"
+                                            android:maxLength="50"
+                                            android:padding="10dp"
+                                            android:textSize="14sp" />
+                                    </com.google.android.material.textfield.TextInputLayout>
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginLeft="15dp"
+                                        android:layout_marginTop="10dp"
+                                        android:layout_marginRight="15dp"
+                                        android:background="@android:color/transparent"
+                                        android:fontFamily="@font/bold"
+                                        android:gravity="left|top"
+                                        android:text="Tanggal Lahir"
+                                        android:textColor="@color/hitam"
+                                        android:textSize="14dp" />
+
+                                    <com.google.android.material.textfield.TextInputLayout
+                                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Rounded"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginLeft="15dp"
+                                        android:layout_marginRight="15dp"
+                                        app:boxBackgroundMode="outline"
+                                        app:boxCornerRadiusBottomEnd="8dp"
+                                        app:boxCornerRadiusBottomStart="8dp"
+                                        app:boxCornerRadiusTopEnd="8dp"
+                                        app:boxCornerRadiusTopStart="8dp"
+                                        app:endIconDrawable="@drawable/ic_kalender_small"
+                                        app:endIconMode="custom"
+                                        app:hintEnabled="false">
+
+                                        <com.google.android.material.textfield.TextInputEditText
+                                            android:id="@+id/input_tanggal_lahir"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:clickable="true"
+                                            android:focusable="false"
+                                            android:fontFamily="@font/regular"
+                                            android:hint="dd-mm-yyyy"
+                                            android:inputType="date"
+                                            android:padding="10dp"
+                                            android:textSize="14sp" />
+                                    </com.google.android.material.textfield.TextInputLayout>
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginLeft="15dp"
+                                        android:layout_marginTop="10dp"
+                                        android:layout_marginRight="15dp"
+                                        android:background="@android:color/transparent"
+                                        android:fontFamily="@font/bold"
+                                        android:gravity="left|top"
+                                        android:text="Alamat"
+                                        android:textColor="@color/hitam"
+                                        android:textSize="14dp" />
+
+                                    <com.google.android.material.textfield.TextInputLayout
+                                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Rounded"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginLeft="15dp"
+                                        android:layout_marginRight="15dp"
+                                        android:layout_marginBottom="15dp"
+                                        app:boxBackgroundMode="outline"
+                                        app:boxCornerRadiusBottomEnd="8dp"
+                                        app:boxCornerRadiusBottomStart="8dp"
+                                        app:boxCornerRadiusTopEnd="8dp"
+                                        app:boxCornerRadiusTopStart="8dp"
+                                        app:hintEnabled="false">
+
+                                        <com.google.android.material.textfield.TextInputEditText
+                                            android:id="@+id/input_alamat"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890,~.+-*$%#@!()?/ "
+                                            android:fontFamily="@font/regular"
+                                            android:hint="Alamat"
+                                            android:maxLength="150"
+                                            android:padding="50dp"
+                                            android:textSize="14sp" />
+                                    </com.google.android.material.textfield.TextInputLayout>
+                                </LinearLayout>
+
+
+                            </androidx.cardview.widget.CardView>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </androidx.core.widget.NestedScrollView>
+            </FrameLayout>
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_alignParentBottom="true"
+        android:layout_gravity="center"
+        android:layout_margin="10dp"
+        android:gravity="center">
+
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="15dp"
+        android:clickable="false"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <androidx.cardview.widget.CardView xmlns:card_view="http://schemas.android.com/apk/res-auto"
+            android:id="@+id/btn_verifikasi_kyc"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_weight="0.1"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone"
+            card_view:cardBackgroundColor="@android:color/transparent"
+            card_view:cardCornerRadius="20dp"
+            card_view:cardElevation="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/border_tombol_biru"
+                android:gravity="top|center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:background="@android:color/transparent"
+                    android:fontFamily="@font/medium"
+                    android:gravity="center"
+                    android:text="Kirim Data"
+                    android:textColor="#FFF"
+                    android:textSize="14dp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+    </LinearLayout>
+
+
+</RelativeLayout>

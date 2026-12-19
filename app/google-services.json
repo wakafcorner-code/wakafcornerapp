@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "601746099300",
+    "project_id": "wakafcorner-9399b",
+    "storage_bucket": "wakafcorner-9399b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:601746099300:android:51e9d2001f674e74b22371",
+        "android_client_info": {
+          "package_name": "com.wakafcorner.pro"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA8gS5ENjPCuok0cGQQLsGKfjnbKzJF0XY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,3712 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Include required permissions for Google Mobile Ads to run. -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="ru.a402d.rawbtprinter.PERMISSION" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <queries>
+        <package android:name="ru.a402d.rawbtprinter" />
+        <intent>
+            <action android:name="ru.a402d.rawbtprinter.action.PRINT_RAWBT" />
+            <category android:name="android.intent.category.DEFAULT" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:hardwareAccelerated="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:largeHeap="true"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:requestLegacyExternalStorage="true"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="true">
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_path" />
+        </provider>
+
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_notification" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@android:color/transparent" />
+
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="@string/notif" />
+
+        <service
+            android:name=".FirebaseActivity.FirebaseInstanceIDService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.INSTANCE_ID_EVENT" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".FirebaseActivity.FirebaseMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <activity
+            android:name=".SplashActivity.SplashActivity"
+            android:exported="true"
+            android:theme="@style/AppTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".AwalActivity.AwalActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="awal_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".MainActivity.MainActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="main_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".LoginActivity.LoginActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="login_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".PasswordActivity.PasswordLupaActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="password_lupa_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".EmailVerifikasiActivity.OtpVerifikaisiActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="email_verifikasi_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".KYC.KycActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustPan"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="kyc_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".PasswordActivity.PasswordEditActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="password_edit_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ProfilEditActivity.ProfilEditActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="profil_edit_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DaftarActivity.DaftarActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="daftar_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ReferralActivity.ReferralMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="referral_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".PinTransaksi.PinTransaksiBuatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="pin_activity_buat" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".PinTransaksi.PinTransaksiUpdateActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="pin_activity_update" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".PinTransaksi.PinTransaksiLupaActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="pin_activity_lupa" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".HadiahActivity.HadiahActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="hadiah_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".CariMenuActivity.CariMenuActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="cari_menu_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".HadiahActivity.HadiahPemenangActivity.HadiahPemenangActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="hadiah_pemenang_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".TransaksiRiwayatActivity.TransaksiRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="transaksi_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DepositActivity.DepositMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="deposit_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DepositActivity.DepositManual.DepositMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="deposit_masukkan_manual_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DepositActivity.DepositRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="deposit_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DepositActivity.DepositDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="deposit_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DepositActivity.DepositRiwayatActivity.DepositRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="deposit_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".TransferActivity.TransferMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="transfer_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".TransferActivity.TransferBank.TransferBankMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="transfer_bank_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".TransferActivity.TransferBank.TransferBankPilihanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="transfer_bank_pilihan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".TransferActivity.TransferBank.TransferBankRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="transfer_bank_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".TransferActivity.TransferRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="transfer_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".TransferActivity.TransferDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="transfer_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".TransferActivity.TransferRiwayatActivity.TransferRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="transfer_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DownlineActivity.DownlineActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="downline_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".PoinActivity.PoinActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="poin_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SaldoActivity.SaldoActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="saldo_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".MenuActivity.BonusActivity.BonusRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="bonus_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".MenuActivity.BonusActivity.BonusDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="bonus_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".MenuActivity.HomeActivity.BannerSection.BannerDetail"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="banner_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IsiUlang.PulsaActivity.PulsaMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="pulsa_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IsiUlang.PulsaActivity.PulsaRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="pulsa_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IsiUlang.PulsaActivity.PulsaDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="pulsa_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IsiUlang.PulsaActivity.PulsaRiwayatActivity.PulsaRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="pulsa_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+
+        <activity
+            android:name=".IsiUlang.PaketDataActivity.PaketDataMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="paket_data_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IsiUlang.PaketDataActivity.PaketDataRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="paket_data_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IsiUlang.PaketDataActivity.PaketDataDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="paket_data_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IsiUlang.PaketDataActivity.PaketDataRiwayatActivity.PaketDataRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="paket_data_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+
+        <activity
+            android:name=".IsiUlang.PaketNelfonActivity.PaketNelfonMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="paket_nelfon_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IsiUlang.PaketNelfonActivity.PaketNelfonRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="paket_nelfon_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IsiUlang.PaketNelfonActivity.PaketNelfonDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="paket_nelfon_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IsiUlang.PaketNelfonActivity.PaketNelfonRiwayatActivity.PaketNelfonRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="paket_nelfon_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IsiUlang.PaketSmsActivity.PaketSmsMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="paket_sms_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IsiUlang.PaketSmsActivity.PaketSmsRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="paket_sms_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IsiUlang.PaketSmsActivity.PaketSmsDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="paket_sms_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IsiUlang.PaketSmsActivity.PaketSmsRiwayatActivity.PaketSmsRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="paket_sms_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+
+        <activity
+            android:name=".IsiUlang.TokenPlnActivity.TokenPlnMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="token_pln_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IsiUlang.TokenPlnActivity.TokenPlnRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="token_pln_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IsiUlang.TokenPlnActivity.TokenPlnDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="token_pln_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IsiUlang.TokenPlnActivity.TokenPlnRiwayatActivity.TokenPlnRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="token_pln_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IsiUlang.MasaAktifActivity.MasaAktifMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="masa_aktif_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IsiUlang.MasaAktifActivity.MasaAktifRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="masa_aktif_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IsiUlang.MasaAktifActivity.MasaAktifDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="masa_aktif_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IsiUlang.MasaAktifActivity.MasaAktifRiwayatActivity.MasaAktifRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="masa_aktif_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IsiUlang.PulsaTransferActivity.PulsaTransferMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="pulsa_transfer_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IsiUlang.PulsaTransferActivity.PulsaTransferRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="pulsa_transfer_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IsiUlang.PulsaTransferActivity.PulsaTransferDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="pulsa_transfer_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IsiUlang.PulsaTransferActivity.PulsaTransferRiwayatActivity.PulsaTransferRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="pulsa_transfer_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IsiUlang.GameActivity.GameKategoriActivity.GameKategoriActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="game_kategori_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IsiUlang.GameActivity.GameMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="game_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IsiUlang.GameActivity.GameRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="game_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IsiUlang.GameActivity.GameDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="game_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IsiUlang.GameActivity.GameRiwayatActvity.GameRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="game_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.EmoneyActivity.EmoneyKategoriActivity.EmoneyKategoriActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="emoney_kategori_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.EmoneyActivity.EmoneyRiwayatActivity.EmoneyRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="emoney_lainnya_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.EmoneyActivity.EmoneyDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="emoney_lainnya_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.EmoneyActivity.EmoneyMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="emoney_lainnya_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.EmoneyActivity.EmoneyRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="emoney_lainnya_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.TelkomselActivity.TelkomselKategoriActivity.TelkomselKategoriActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="telkomsel_kategori_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.TelkomselActivity.TelkomselRiwayatActvity.TelkomselRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="telkomsel_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.TelkomselActivity.TelkomselDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="telkomsel_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.TelkomselActivity.TelkomselMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="telkomsel_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.TelkomselActivity.TelkomselRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="telkomsel_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+
+        <activity
+            android:name=".Voucher.TelkomselActivity.TelkomselOmni.TelkomselOmniPilihan"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="omni_pilihan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.IndosatActivity.IndosatKategoriActivity.IndosatKategoriActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="indosat_kategori_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.IndosatActivity.IndosatRiwayatActivity.IndosatRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="indosat_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.IndosatActivity.IndosatDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="indosat_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.IndosatActivity.IndosatMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="indosat_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.IndosatActivity.IndosatRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="indosat_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.AxisActivity.AxisKategoriActivity.AxisKategoriActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="axis_kategori_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.AxisActivity.AxisRiwayatActivity.AxisRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="axis_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.AxisActivity.AxisDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="axis_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.AxisActivity.AxisMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="axis_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.AxisActivity.AxisRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="axis_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.SmartfrenActivity.SmartfrenKategoriActivity.SmartfrenKategoriActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="smartfren_kategori_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.SmartfrenActivity.SmartfrenRiwayatActivity.SmartfrenRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="smartfren_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.SmartfrenActivity.SmartfrenDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="smartfren_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.SmartfrenActivity.SmartfrenMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="smartfren_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.SmartfrenActivity.SmartfrenRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="smartfren_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.TriActivity.TriKategoriActivity.TriKategoriActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="tri_kategori_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.TriActivity.TriRiwayatActivity.TriRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="tri_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.TriActivity.TriDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="tri_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.TriActivity.TriMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="tri_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.TriActivity.TriRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="tri_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+
+        <activity
+            android:name=".Voucher.XlActivity.XlKategoriActivity.XlKategoriActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="xl_kategori_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.XlActivity.XlRiwayatActivity.XlRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="xl_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.XlActivity.XlDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="xl_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.XlActivity.XlMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="xl_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.XlActivity.XlRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="xl_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.ByuActivity.ByuKategoriActivity.ByuKategoriActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="byu_kategori_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.ByuActivity.ByuRiwayatActivity.ByuRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="byu_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.ByuActivity.ByuDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="byu_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.ByuActivity.ByuMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="byu_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.ByuActivity.ByuRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="byu_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.VoucherActivity.VoucherKategoriActivity.VoucherKategoriActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="voucher_kategori_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.VoucherActivity.VoucherRiwayatActivity.VoucherRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="voucher_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.VoucherActivity.VoucherDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="voucher_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.VoucherActivity.VoucherMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="voucher_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.VoucherActivity.VoucherRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="voucher_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.BpjsActivity.BpjsMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="bpjs_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.BpjsActivity.BpjsRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="bpjs_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.BpjsActivity.BpjsDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="bpjs_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.BpjsActivity.BpjsRiwayatActivity.BpjsRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="bpjs_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.HpActivity.HpKategoriActivity.HpKategoriActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="hp_kategoril_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.HpActivity.HpMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="hp_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.HpActivity.HpRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="hp_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.HpActivity.HpDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="hp_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.HpActivity.HpRiwayatActivity.HpRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="hp_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.PlnActivity.PlnMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="pln_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.PlnActivity.PlnRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="pln_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.PlnActivity.PlnDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="pln_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.PlnActivity.PlnRiwayatActivity.PlnRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="pln_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.TvActivity.TvKategoriActivity.TvKategoriActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="tv_kategori_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.TvActivity.TvMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="tv_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.TvActivity.TvRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="tv_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.TvActivity.TvDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="tv_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.TvActivity.TvRiwayatActivity.TvRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="tv_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.InternetActivity.InternetKategoriActivity.InternetKategoriActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="internet_kategori_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.InternetActivity.InternetMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="internet_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.InternetActivity.InternetRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="internet_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.InternetActivity.InternetDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="internet_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.InternetActivity.InternetRiwayatActivity.InternetRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="internet_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+
+        <activity
+            android:name=".BayarTagihan.MultifinanceActivity.MultifinanceKategoriActivity.MultifinanceKategoriActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="multifinance_kategori_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.MultifinanceActivity.MultifinanceMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="multifinance_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.MultifinanceActivity.MultifinanceRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="multifinance_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.MultifinanceActivity.MultifinanceDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="multifinance_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.MultifinanceActivity.MultifinanceRiwayatActivity.MultifinanceRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="multifinance_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+
+        <activity
+            android:name=".BayarTagihan.PdamActivity.PdamKategoriActivity.PdamKategoriActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="pdam_kategori_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.PdamActivity.PdamMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="pdam_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.PdamActivity.PdamRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="pdam_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.PdamActivity.PdamDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="pdam_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.PdamActivity.PdamRiwayatActivity.PdamRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="pdam_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.PbbActivity.PbbKategoriActivity.PbbKategoriActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="pbb_kategori_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.PbbActivity.PbbMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="pbb_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.PbbActivity.PbbRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="pbb_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.PbbActivity.PbbDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="pbb_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.PbbActivity.PbbRiwayatActivity.PbbRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="pbb_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.GasActivity.GasMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="gas_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.GasActivity.GasRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="gas_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.GasActivity.GasDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="gas_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BayarTagihan.GasActivity.GasRiwayatActivity.GasRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="gas_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.GopayActivity.GopayMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="gopay_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.GopayActivity.GopayRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="gopay_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.GopayActivity.GopayDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="gopay_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.GopayActivity.GopayRiwayatActivity.GopayRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="gopay_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.OvoActivity.OvoMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="ovo_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.OvoActivity.OvoRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="ovo_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.OvoActivity.OvoDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="ovo_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.OvoActivity.OvoRiwayatActivity.OvoRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="ovo_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.LinkajaActivity.LinkajaMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="linkaja_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.LinkajaActivity.LinkajaRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="linkaja_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.LinkajaActivity.LinkajaDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="linkaja_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.LinkajaActivity.LinkajaRiwayatActivity.LinkajaRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="linkaja_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.ShopeepayActivity.ShopeepayMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="shopeepay_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.ShopeepayActivity.ShopeepayRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="shopeepay_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.ShopeepayActivity.ShopeepayDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="shopeepay_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.ShopeepayActivity.ShopeepayRiwayatActivity.ShopeepayRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="shopeepay_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.MaximActivity.MaximMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="maxim_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.MaximActivity.MaximRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="maxim_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.MaximActivity.MaximDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="maxim_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.MaximActivity.MaximRiwayatActivity.MaximRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="maxim_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.DanaActivity.DanaMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="dana_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.DanaActivity.DanaRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="dana_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.DanaActivity.DanaDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="dana_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.DanaActivity.DanaRiwayatActivity.DanaRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="dana_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+
+        <activity
+            android:name=".DompetDigital.DokuActivity.DokuMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="doku_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.DokuActivity.DokuRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="doku_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.DokuActivity.DokuDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="doku_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.DokuActivity.DokuRiwayatActivity.DokuRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="doku_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.GrabActivity.GrabMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="grab_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.GrabActivity.GrabRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="grab_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.GrabActivity.GrabDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="grab_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.GrabActivity.GrabRiwayatActivity.GrabRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="grab_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.SakukuActivity.SakukuMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="sakuku_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.SakukuActivity.SakukuRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="sakuku_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.SakukuActivity.SakukuDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="sakuku_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.SakukuActivity.SakukuRiwayatActivity.SakukuRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="sakuku_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.IsakuActivity.IsakuMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="isaku_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.IsakuActivity.IsakuRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="isaku_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.IsakuActivity.IsakuDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="isaku_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DompetDigital.IsakuActivity.IsakuRiwayatActivity.IsakuRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="isaku_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SaldoDriver.GojekDriverActivity.GojekDriverMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="gojek_driver_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SaldoDriver.GojekDriverActivity.GojekDriverRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="gojek_driver_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SaldoDriver.GojekDriverActivity.GojekDriverDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="gojek_driver_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SaldoDriver.GojekDriverActivity.GojekDriverRiwayatActivity.GojekDriverRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="gojek_driver_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SaldoDriver.MaximDriverActivity.MaximDriverMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="maxim_driver_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SaldoDriver.MaximDriverActivity.MaximDriverRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="maxim_driver_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SaldoDriver.MaximDriverActivity.MaximDriverDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="maxim_driver_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SaldoDriver.MaximDriverActivity.MaximDriverRiwayatActivity.MaximDriverRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="maxim_driver_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SaldoDriver.GrabDriverActivity.GrabDriverMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="grab_driver_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SaldoDriver.GrabDriverActivity.GrabDriverRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="grab_driver_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SaldoDriver.GrabDriverActivity.GrabDriverDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="grab_driver_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SaldoDriver.GrabDriverActivity.GrabDriverRiwayatActivity.GrabDriverRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="grab_driver_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SaldoDriver.ShopeeDriverActivity.ShopeeDriverMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="shopee_driver_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SaldoDriver.ShopeeDriverActivity.ShopeeDriverRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="shopee_driver_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SaldoDriver.ShopeeDriverActivity.ShopeeDriverDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="shopee_driver_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SaldoDriver.ShopeeDriverActivity.ShopeeDriverRiwayatActivity.ShopeeDriverRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="shopee_driver_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.IndomaretActivity.IndomaretMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="indomaret_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.IndomaretActivity.IndomaretRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="indomaret_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.IndomaretActivity.IndomaretDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="indomaret_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.IndomaretActivity.IndomaretRiwayatActivity.IndomaretRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="indomaret_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.AlfamartActivity.AlfamartMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="alfamart_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.AlfamartActivity.AlfamartRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="alfamart_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.AlfamartActivity.AlfamartDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="alfamart_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.AlfamartActivity.AlfamartRiwayatActivity.AlfamartRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="alfamart_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.TokopediaActivity.TokopediaMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="tokopedia_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.TokopediaActivity.TokopediaRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="tokopedia_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.TokopediaActivity.TokopediaDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="tokopedia_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.TokopediaActivity.TokopediaRiwayatActivity.TokopediaRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="tokopedia_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.MateraiActivity.MateraiMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="materai_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.MateraiActivity.MateraiRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="materai_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.MateraiActivity.MateraiDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="materai_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.MateraiActivity.MateraiRiwayatActivity.MateraiRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="materai_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.TravelokaActivity.TravelokaMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="traveloka_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.TravelokaActivity.TravelokaRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="traveloka_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.TravelokaActivity.TravelokaDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="traveloka_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.TravelokaActivity.TravelokaRiwayatActivity.TravelokaRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="traveloka_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.MtixActivity.MtixMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="mtix_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.MtixActivity.MtixRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="mtix_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.MtixActivity.MtixDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="mtix_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.MtixActivity.MtixRiwayatActivity.MtixRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="mtix_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.TixidActivity.TixidMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="tixid_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.TixidActivity.TixidRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="tixid_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.TixidActivity.TixidDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="tixid_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.TixidActivity.TixidRiwayatActivity.TixidRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="tixid_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.SpotifyActivity.SpotifyMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="spotify_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.SpotifyActivity.SpotifyRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="spotify_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.SpotifyActivity.SpotifyDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="spotify_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.SpotifyActivity.SpotifyRiwayatActivity.SpotifyRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="spotify_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.GoogleplayActivity.GoogleplayMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="googleplay_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.GoogleplayActivity.GoogleplayRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="googleplay_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.GoogleplayActivity.GoogleplayDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="googleplay_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.GoogleplayActivity.GoogleplayRiwayatActivity.GoogleplayRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="googleplay_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.VidioActivity.VidioMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="vidio_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.VidioActivity.VidioRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="vidio_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.VidioActivity.VidioDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="vidio_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.VidioActivity.VidioRiwayatActivity.VidioRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="vidio_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.UnipinActivity.UnipinMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="unipin_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.UnipinActivity.UnipinRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="unipin_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.UnipinActivity.UnipinDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="unipin_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.UnipinActivity.UnipinRiwayatActivity.UnipinRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="unipin_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.WifiidActivity.WifiidMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="wifiid_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.WifiidActivity.WifiidRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="wifiid_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.WifiidActivity.WifiidDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="wifiid_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.WifiidActivity.WifiidRiwayatActivity.WifiidRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="wifiid_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.BukalapakActivity.BukalapakMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="bukalapak_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.BukalapakActivity.BukalapakRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="bukalapak_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.BukalapakActivity.BukalapakDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="bukalapak_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Voucher.BukalapakActivity.BukalapakRiwayatActivity.BukalapakRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="bukalapak_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".UangElektronikActivity.EmoneyActivity.EmoneyMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="emoney_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".UangElektronikActivity.EmoneyActivity.EmoneyRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="emoney_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".UangElektronikActivity.EmoneyActivity.EmoneyDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="emoney_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".UangElektronikActivity.EmoneyActivity.EmoneyRiwayatActivity.EmoneyRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="emoney_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".UangElektronikActivity.TapcashActivity.TapcashMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="tapcash_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".UangElektronikActivity.TapcashActivity.TapcashRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="tapcash_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".UangElektronikActivity.TapcashActivity.TapcashDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="tapcash_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".UangElektronikActivity.TapcashActivity.TapcashRiwayatActivity.TapcashRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="tapcash_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".UangElektronikActivity.BrizziActivity.BrizziMasukkanActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="brizzi_masukkan_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".UangElektronikActivity.BrizziActivity.BrizziRincianActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="brizzi_rincian_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".UangElektronikActivity.BrizziActivity.BrizziDetailActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="brizzi_detail_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".UangElektronikActivity.BrizziActivity.BrizziRiwayatActivity.BrizziRiwayatActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="brizzi_riwayat_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".MenuActivity.ProdukActivity.ProdukKategoriActivity.ProdukKategoriActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme"
+            tools:ignore="LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="produk_activity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+    </application>
+
+</manifest>

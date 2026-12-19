@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Lingkaran merah -->
+    <path
+        android:pathData="M12,2a10,10 0 1,0 0,20a10,10 0 1,0 0,-20z"
+        android:fillColor="#F44336" /> <!-- Merah terang (Material Red 500) -->
+
+    <!-- Tanda seru putih -->
+    <!-- Garis vertikal -->
+    <path
+        android:pathData="M11,6h2v8h-2z"
+        android:fillColor="#FFFFFF" />
+
+    <!-- Titik bawah -->
+    <path
+        android:pathData="M11,16h2v2h-2z"
+        android:fillColor="#FFFFFF" />
+</vector>
