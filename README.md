@@ -14,7 +14,7 @@
 
 ---
 
-## 📱 Informasi Proyek & Spesifikasi Teknis
+## ðŸ“± Informasi Proyek & Spesifikasi Teknis
 
 | Parameter | Spesifikasi |
 | :--- | :--- |
@@ -30,19 +30,19 @@
 
 ---
 
-## ✨ Fitur-Fitur Utama Aplikasi
+## âœ¨ Fitur-Fitur Utama Aplikasi
 
-### 1. 💳 Isi Saldo & Payment Gateway (Topup)
+### 1. ðŸ’³ Isi Saldo & Payment Gateway (Topup)
 - **Multi Payment Gateway**: Integrasi gateway **DOKU**, **Midtrans**, dan **Xendit** dengan *redirect* pembayaran otomatis menggunakan Chrome Custom Tabs.
 - **Pilihan Nominal Cepat**: Pilihan *nominal preset* (Rp 10.000, Rp 20.000, Rp 50.000, Rp 100.000, Rp 200.000, Rp 500.000).
 
-### 2. 📲 PPOB (Isi Ulang & Voucher)
+### 2. ðŸ“² PPOB (Isi Ulang & Voucher)
 - **Pulsa & Paket Data**: Telkomsel, Indosat Ooredoo, XL Axiata, Axis, Tri, Smartfren, By.U (Reguler & Transfer).
 - **Listrik PLN**: Pembelian Token Listrik PLN Prepaid.
 - **Voucher Hiburan & Game**: Google Play Code, Voucher Game (Mobile Legends, Free Fire, PUBG, Unipin), Streaming (Vidio, Spotify).
 - **Masa Aktif Kartu**: Pembelian perpanjangan masa aktif kartu.
 
-### 3. 🧾 Pembayaran Tagihan (PPOB Pascapayar)
+### 3. ðŸ§¾ Pembayaran Tagihan (PPOB Pascapayar)
 - **Tagihan Listrik**: PLN Pascapayar & Non-Taglis.
 - **Kesehatan**: BPJS Kesehatan.
 - **Air Bersih**: PDAM Seluruh Kabupaten & Kota di Indonesia.
@@ -50,55 +50,55 @@
 - **Finance**: Multifinance (FIF, WOM, BFI, Adira, Mega Auto Finance, dll).
 - **Lainnya**: Pajak Bumi & Bangunan (PBB) & Gas PGN.
 
-### 4. 💸 Transfer & Disbursement
+### 4. ðŸ’¸ Transfer & Disbursement
 - Transfer Saldo ke sesama pengguna Wakafcorner.
 - Transfer antar Rekening Bank (BCA, Mandiri, BNI, BRI, BSI, CIMB, Permata, dll) via Disbursement Gateway.
 - Topup E-Wallet / Dompet Digital: DANA, OVO, GoPay, LinkAja, ShopeePay, Maxim Driver/User, Gojek Driver, Grab Driver, Isaku, Sakuku, Doku, Brizzi, TapCash, & Mandiri E-Money.
 
-### 5. 🏪 Lapak UMKM & Produk
+### 5. ðŸª Lapak UMKM & Produk
 - Katalog produk UMKM lokal berbasis kategori.
 - Pendaftaran mitra lapak & fitur pencarian produk terpadu.
 
-### 6. 🔒 Keamanan & Fitur Tambahan
+### 6. ðŸ”’ Keamanan & Fitur Tambahan
 - **Proteksi PIN 6-Digit & Biometrik**: Keamanan ganda dengan transaksi terenkripsi & verifikasi Sidik Jari (Fingerprint API).
 - **Cetak Struk & Ekspor PDF**: Cetak bukti bayar menggunakan Thermal Printer Bluetooth & ekspor dokumen PDF.
 - **Referral & Bonus Downline**: Sistem jaringan referral, komisi downline, dan kalkulator bonus.
 
 ---
 
-## 🏗️ Struktur Direktori Proyek
+## ðŸ—ï¸ Struktur Direktori Proyek
 
 ```text
 wakafcorner/
-├── app/
-│   ├── build.gradle                   # Konfigurasi dependensi & build variants
-│   ├── google-services.json           # Konfigurasi Google Services & Firebase
-│   └── src/
-│       └── main/
-│           ├── AndroidManifest.xml    # Deklarasi izin & komponen aplikasi
-│           ├── java/
-│           │   └── com/wakafcorner/pro/
-│           │       ├── AwalActivity/         # Halaman splash & landing
-│           │       ├── LoginActivity/        # Halaman autentikasi masuk
-│           │       ├── DaftarActivity/       # Halaman pendaftaran
-│           │       ├── MainActivity/         # Activity navigasi utama
-│           │       ├── MenuActivity/         # Fragment Home, Akun, Bonus, Produk, Inbox
-│           │       ├── DepositActivity/      # Fitur Isi Saldo & Payment Gateway
-│           │       ├── TransferActivity/     # Fitur Transfer Bank & Sesama
-│           │       ├── EmailVerifikasiActivity/ # Verifikasi email OTP
-│           │       └── Utility/              # Server, Session, Bearer, PaymentGatewayHelper
-│           └── res/
-│               ├── drawable/          # Gambar, ikon, & logo resmi Wakafcorner
-│               ├── layout/            # Layout XML tampilan aplikasi
-│               └── values/            # Color palette, strings, & styles
-├── gradle.properties                 # Konfigurasi endpoint API & URL backend
-├── settings.gradle                   # Konfigurasi modul Gradle
-└── README.md                         # Dokumentasi resmi proyek
+â”œâ”€â”€ app/
+â”‚   â”œâ”€â”€ build.gradle                   # Konfigurasi dependensi & build variants
+â”‚   â”œâ”€â”€ google-services.json           # Konfigurasi Google Services & Firebase
+â”‚   â””â”€â”€ src/
+â”‚       â””â”€â”€ main/
+â”‚           â”œâ”€â”€ AndroidManifest.xml    # Deklarasi izin & komponen aplikasi
+â”‚           â”œâ”€â”€ java/
+â”‚           â”‚   â””â”€â”€ com/wakafcorner/pro/
+â”‚           â”‚       â”œâ”€â”€ AwalActivity/         # Halaman splash & landing
+â”‚           â”‚       â”œâ”€â”€ LoginActivity/        # Halaman autentikasi masuk
+â”‚           â”‚       â”œâ”€â”€ DaftarActivity/       # Halaman pendaftaran
+â”‚           â”‚       â”œâ”€â”€ MainActivity/         # Activity navigasi utama
+â”‚           â”‚       â”œâ”€â”€ MenuActivity/         # Fragment Home, Akun, Bonus, Produk, Inbox
+â”‚           â”‚       â”œâ”€â”€ DepositActivity/      # Fitur Isi Saldo & Payment Gateway
+â”‚           â”‚       â”œâ”€â”€ TransferActivity/     # Fitur Transfer Bank & Sesama
+â”‚           â”‚       â”œâ”€â”€ EmailVerifikasiActivity/ # Verifikasi email OTP
+â”‚           â”‚       â””â”€â”€ Utility/              # Server, Session, Bearer, PaymentGatewayHelper
+â”‚           â””â”€â”€ res/
+â”‚               â”œâ”€â”€ drawable/          # Gambar, ikon, & logo resmi Wakafcorner
+â”‚               â”œâ”€â”€ layout/            # Layout XML tampilan aplikasi
+â”‚               â””â”€â”€ values/            # Color palette, strings, & styles
+â”œâ”€â”€ gradle.properties                 # Konfigurasi endpoint API & URL backend
+â”œâ”€â”€ settings.gradle                   # Konfigurasi modul Gradle
+â””â”€â”€ README.md                         # Dokumentasi resmi proyek
 ```
 
 ---
 
-## 🛠️ Teknologi & Dependensi Utama
+## ðŸ› ï¸ Teknologi & Dependensi Utama
 
 | Library / Tools | Versi | Kegunaan |
 | :--- | :--- | :--- |
@@ -115,18 +115,18 @@ wakafcorner/
 
 ---
 
-## 🌐 Konfigurasi Server & Network Security
+## ðŸŒ Konfigurasi Server & Network Security
 
 Endpoint API dikonfigurasi melalui `gradle.properties` dan dibungkus di `Server.java`:
 
-- **Domain API Utama**: `https://api.hkmseberangbersatu.com/`
-- **Domain Admin & Assets**: `https://admin.hkmseberangbersatu.com/`
+- **Domain API Utama**: `https://api.wakafcorner.com/`
+- **Domain Admin & Assets**: `https://admin.wakafcorner.com/`
 - **Official Website**: [https://wakafcorner.com/](https://wakafcorner.com/)
 - **Email Customer Service**: `cs@wakafcorner.com`
 
 ---
 
-## 🚀 Panduan Jalankan Proyek (Build & Run)
+## ðŸš€ Panduan Jalankan Proyek (Build & Run)
 
 ### Requirements
 - **Android Studio**: Koala, Ladybug, atau lebih baru.
@@ -152,7 +152,7 @@ Endpoint API dikonfigurasi melalui `gradle.properties` dan dibungkus di `Server.
 
 ---
 
-## 📄 Lisensi & Hak Cipta
+## ðŸ“„ Lisensi & Hak Cipta
 
 Dikelola dan dikembangkan secara resmi oleh:  
 **PT WAKAFCORNER DIGITAL SOLUTION**  
