@@ -291,95 +291,95 @@ public class BonusActivity extends Fragment {
                         try {
                             Drawable drawable = getResources().getDrawable(R.drawable.icon_bagikan);
                             Bitmap bitmap = ((BitmapDrawable) drawable).getBitmap();
-                            Uri imageUri = Uri.parse(MediaStore.Images.Media.insertImage(getActivity().getContentResolver(), bitmap, "pesaku_" + date, null));
+                            Uri imageUri = Uri.parse(MediaStore.Images.Media.insertImage(getActivity().getContentResolver(), bitmap, "wakafcorner_" + date, null));
                             Intent shareIntent = new Intent(Intent.ACTION_SEND);
                             shareIntent.setType("image/*");
                             shareIntent.setPackage("com.whatsapp");
                             shareIntent.putExtra(Intent.EXTRA_STREAM, imageUri);
                             shareIntent.putExtra(Intent.EXTRA_TEXT, "" +
-                                    "Hai, sudah pernah mencoba aplikasi *pesaku* â“" +
+                                    "Assalamualaikum! ✨ Sudahkah transaksi Anda bernilai jariyah hari ini?" +
                                     "\n" +
                                     "\n" +
-                                    "Gunakan kode referral \uD83D\uDD34 *" + str_mst_user_referal_kode + "* \uD83D\uDD34 saat mendaftar dan kamu akan mendapatkan bonus berlipat-lipat." +
+                                    "Yuk, gunakan aplikasi *wakafcorner* ❓" +
+                                    "\n" +
+                                    "Solusi cerdas transaksi digital, belanja, dan kulineran sambil menabung pahala wakaf." +
                                     "\n" +
                                     "\n" +
-                                    "Dengan pesaku kamu bisa apa aja yaâ“\n" +
-                                    "âœ…Cocok untuk yang ingin bisnis Pulsa dan PPOB\n" +
-                                    "*âœ…Tersedia fitur lapak UMKM, dimana kamu bisa melihat produk-produk UMKM*\n" +
-                                    "âœ…Cocok untuk pemakaian pribadi, karna tidak perlu verifikasi yang ribet\n" +
-                                    "âœ…Beli pulsa, paket internet harga termurah\n" +
-                                    "âœ…Produk terlengkap, tersedia lebih dari 2.000 produk\n" +
-                                    "âœ…Bonus setiap melakukan transaksi\n" +
-                                    "âœ…Redeem hadiah menarik tiap bulannya\n" +
-                                    "âœ…Channel topup saldo yang beragam. Ada QRIS, Virtual Account, Indomaret dan Alfamart" +
+                                    "Gunakan kode referral 🔴 *" + str_mst_user_referal_kode + "* 🔴 saat mendaftar untuk mendapatkan bonus keberkahan berlipat-lipat." +
                                     "\n" +
                                     "\n" +
-                                    "Download di google playsotre\uD83D\uDC47\n" +
+                                    "Apa saja keunggulan *wakafcorner*? ❓\n" +
+                                    "✅ *Sedekah Otomatis:* Rp100 tiap transaksi dialokasikan untuk Wakaf (Bekerja sama dengan BWI Belitung)\n" +
+                                    "✅ *Harga Agen:* Pulsa & Paket Internet termurah, cocok untuk bisnis atau pemakaian pribadi\n" +
+                                    "✅ *Produk Terlengkap:* Lebih dari 2.000 produk digital, PPOB, hingga fitur Food & Mart\n" +
+                                    "✅ *Lapak UMKM:* Dukung produk lokal Belitung melalui fitur Wakaf Corner Food & Mart\n" +
+                                    "✅ *MIKA (Mitra Kebaikan):* Ajak teman dan maksimalkan bonus melalui jaringan kebaikan\n" +
+                                    "✅ *Topup Mudah:* Tersedia QRIS, Virtual Account, Indomaret, dan Alfamart\n" +
+                                    "✅ *Tanpa Ribet:* Pendaftaran cepat dan aman tanpa verifikasi yang menyulitkan\n" +
+                                    "✅ *Hadiah Menarik:* Redeem poin transaksi dengan berbagai hadiah tiap bulannya" +
+                                    "\n" +
+                                    "\n" +
+                                    "Download di Google Play Store 👇\n" +
                                     "https://play.google.com/store/apps/details?id=" + BuildConfig.APPLICATION_ID +
                                     "\n" +
                                     "\n" +
-                                    "âœ…Support sistem downline, maksimalkan bonus kamu sepuasnya\n" +
-                                    "âœ…Aman dan cepat\n" +
-                                    "âœ…Customer service 24 Jam\n" +
-                                    "âœ…Dan masih banyak lagi\n" +
+                                    "Punya produk yang ingin dipasarkan di aplikasi kami? ❓\n" +
+                                    "Daftarkan produk Anda melalui formulir ini: " + getString(R.string.tambah_produk) +
                                     "\n" +
                                     "\n" +
-                                    "âœ…Kamu punya produk yang ingin ditambahkan ke aplikasi pesaku?\nBisa, cukup isi formulir dengan klik " +
-                                    "link google berikut ini " + getString(R.string.tambah_produk) +
-                                    "\n" +
-                                    "\n" +
-                                    "Atau kunjungi webiste pesaku untuk melihat harga\uD83D\uDC47\n" +
+                                    "Cek info lengkap dan harga terbaru di website kami 👇\n" +
                                     "https://wakafcorner.com" +
                                     "\n" +
                                     "\n" +
-                                    "*pesaku* \n" +
-                                    "â­â­â­â­â­");
+                                    "*wakafcorner* \n" +
+                                    "Transaksi Mudah, Wakaf Mengalir Pas. 🍃\n" +
+                                    "⭐⭐⭐⭐⭐");
                             startActivity(Intent.createChooser(shareIntent, "Share image"));
                         } catch (Exception e) {
                             Drawable drawable = getResources().getDrawable(R.drawable.icon_bagikan);
                             Bitmap bitmap = ((BitmapDrawable) drawable).getBitmap();
-                            Uri imageUri = Uri.parse(MediaStore.Images.Media.insertImage(getActivity().getContentResolver(), bitmap, "pesaku_" + date, null));
+                            Uri imageUri = Uri.parse(MediaStore.Images.Media.insertImage(getActivity().getContentResolver(), bitmap, "wakafcorner_" + date, null));
                             Intent shareIntent = new Intent(Intent.ACTION_SEND);
                             shareIntent.setType("image/*");
                             shareIntent.putExtra(Intent.EXTRA_STREAM, imageUri);
                             shareIntent.putExtra(Intent.EXTRA_TEXT, "" +
-                                    "Hai, sudah pernah mencoba aplikasi *pesaku* â“" +
+                                    "Assalamualaikum! ✨ Sudahkah transaksi Anda bernilai jariyah hari ini?" +
                                     "\n" +
                                     "\n" +
-                                    "Gunakan kode referral \uD83D\uDD34 " + str_mst_user_referal_kode + " \uD83D\uDD34 saat mendaftar dan kamu akan mendapatkan bonus berlipat-lipat." +
+                                    "Yuk, gunakan aplikasi *wakafcorner* ❓" +
+                                    "\n" +
+                                    "Solusi cerdas transaksi digital, belanja, dan kulineran sambil menabung pahala wakaf." +
                                     "\n" +
                                     "\n" +
-                                    "Dengan pesaku kamu bisa apa aja yaâ“\n" +
-                                    "âœ…Cocok untuk yang ingin bisnis Pulsa dan PPOB\n" +
-                                    "*âœ…Tersedia fitur lapak UMKM, dimana kamu bisa melihat produk-produk UMKM*\n" +
-                                    "âœ…Cocok untuk pemakaian pribadi, karna tidak perlu verifikasi yang ribet\n" +
-                                    "âœ…Beli pulsa, paket internet harga termurah\n" +
-                                    "âœ…Produk terlengkap, tersedia lebih dari 2.000 produk\n" +
-                                    "âœ…Bonus setiap melakukan transaksi\n" +
-                                    "âœ…Redeem hadiah menarik tiap bulannya\n" +
-                                    "âœ…Channel topup saldo yang beragam. Ada QRIS, Virtual Account, Indomaret dan Alfamart" +
+                                    "Gunakan kode referral 🔴 *" + str_mst_user_referal_kode + "* 🔴 saat mendaftar untuk mendapatkan bonus keberkahan berlipat-lipat." +
                                     "\n" +
                                     "\n" +
-                                    "Download di google playsotre\uD83D\uDC47\n" +
+                                    "Apa saja keunggulan *wakafcorner*? ❓\n" +
+                                    "✅ *Sedekah Otomatis:* Rp100 tiap transaksi dialokasikan untuk Wakaf (Bekerja sama dengan BWI Belitung)\n" +
+                                    "✅ *Harga Agen:* Pulsa & Paket Internet termurah, cocok untuk bisnis atau pemakaian pribadi\n" +
+                                    "✅ *Produk Terlengkap:* Lebih dari 2.000 produk digital, PPOB, hingga fitur Food & Mart\n" +
+                                    "✅ *Lapak UMKM:* Dukung produk lokal Belitung melalui fitur Wakaf Corner Food & Mart\n" +
+                                    "✅ *MIKA (Mitra Kebaikan):* Ajak teman dan maksimalkan bonus melalui jaringan kebaikan\n" +
+                                    "✅ *Topup Mudah:* Tersedia QRIS, Virtual Account, Indomaret, dan Alfamart\n" +
+                                    "✅ *Tanpa Ribet:* Pendaftaran cepat dan aman tanpa verifikasi yang menyulitkan\n" +
+                                    "✅ *Hadiah Menarik:* Redeem poin transaksi dengan berbagai hadiah tiap bulannya" +
+                                    "\n" +
+                                    "\n" +
+                                    "Download di Google Play Store 👇\n" +
                                     "https://play.google.com/store/apps/details?id=" + BuildConfig.APPLICATION_ID +
                                     "\n" +
                                     "\n" +
-                                    "âœ…Support sistem downline, maksimalkan bonus kamu sepuasnya\n" +
-                                    "âœ…Aman dan cepat\n" +
-                                    "âœ…Customer service 24 Jam\n" +
-                                    "âœ…Dan masih banyak lagi\n" +
+                                    "Punya produk yang ingin dipasarkan di aplikasi kami? ❓\n" +
+                                    "Daftarkan produk Anda melalui formulir ini: " + getString(R.string.tambah_produk) +
                                     "\n" +
                                     "\n" +
-                                    "âœ…Kamu punya produk yang ingin ditambahkan ke aplikasi pesaku?\nBisa, cukup isi formulir dengan klik " +
-                                    "link google berikut ini " + getString(R.string.tambah_produk) +
-                                    "\n" +
-                                    "\n" +
-                                    "Atau kunjungi webiste pesaku untuk melihat harga\uD83D\uDC47\n" +
+                                    "Cek info lengkap dan harga terbaru di website kami 👇\n" +
                                     "https://wakafcorner.com" +
                                     "\n" +
                                     "\n" +
-                                    "pesaku \n" +
-                                    "â­â­â­â­â­");
+                                    "*wakafcorner* \n" +
+                                    "Transaksi Mudah, Wakaf Mengalir Pas. 🍃\n" +
+                                    "⭐⭐⭐⭐⭐");
                             startActivity(Intent.createChooser(shareIntent, "Share image"));
                         }
                     } catch (Exception e) {

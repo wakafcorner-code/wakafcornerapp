@@ -35,7 +35,6 @@ import androidx.activity.result.ActivityResult;
 import androidx.activity.result.ActivityResultCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
@@ -991,7 +990,7 @@ public class GameMasukkanActivity extends AppCompatActivity {
             txt_infokiri.setText("Nanti");
 
             txt_infojudul.setText("Izinkan akses");
-            txt_infojuduldetail.setText("pesaku butuh izin agar bisa memilih nomor HP dari kontak kamu");
+            txt_infojuduldetail.setText("wakafcorner butuh izin agar bisa memilih nomor HP dari kontak kamu");
 
 
             btn_infokiri.setOnClickListener(new View.OnClickListener() {

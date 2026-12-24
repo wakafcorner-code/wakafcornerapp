@@ -59,6 +59,7 @@ import com.google.android.play.core.review.ReviewManager;
 import com.google.android.play.core.review.ReviewManagerFactory;
 import com.google.firebase.crashlytics.FirebaseCrashlytics;
 import com.google.firebase.messaging.FirebaseMessaging;
+import com.scottyab.rootbeer.RootBeer;
 import com.wakafcorner.pro.BuildConfig;
 import com.wakafcorner.pro.EmailVerifikasiActivity.OtpVerifikaisiActivity;
 import com.wakafcorner.pro.MenuActivity.AkunActivity.AkunActivity;
@@ -72,7 +73,6 @@ import com.wakafcorner.pro.Utility.Bearer;
 import com.wakafcorner.pro.Utility.Key;
 import com.wakafcorner.pro.Utility.Server;
 import com.wakafcorner.pro.Utility.Session;
-import com.scottyab.rootbeer.RootBeer;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -148,6 +148,13 @@ public class MainActivity extends AppCompatActivity {
                 }
             } else {
                 //Toast.makeText(this, "Izin notifikasi diperlukan", Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                finish();
             }
         });
 
@@ -353,20 +360,13 @@ public class MainActivity extends AppCompatActivity {
 
                         }
                     });
-
-            getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
-                @Override
-                public void handleOnBackPressed() {
-                    finish();
-                }
-            });
         } catch (Exception e) {
             e.printStackTrace();
             FirebaseCrashlytics.getInstance().recordException(e);
         }
     }
 
-    @SuppressWarnings("deprecation")
+    @SuppressLint("GestureBackNavigation")
     @Override
     public void onBackPressed() {
         super.onBackPressed();
@@ -476,10 +476,10 @@ public class MainActivity extends AppCompatActivity {
                                 dialog_chat(status, pesan);
                             }
 
-                            //AKUN BELUM VERIFIKASI (Bypassed)
-                            if (status.equals("008")) {
-                                // Bypass OTP email verification
-                            }
+                            //AKUN BELUM VERIFIKASI (Bypass/Nonaktifkan verifikasi OTP email)
+                            // if (status.equals("008")) {
+                            //     dialog_verifikasi_email(status, pesan);
+                            // }
 
                             //BELUM MEMBUAT PIN
                             if (status.equals("009")) {
@@ -1052,7 +1052,7 @@ public class MainActivity extends AppCompatActivity {
             TextView txt_infokiri = bottomSheetView.findViewById(R.id.txt_infokiri);
             txt_infokiri.setText("Tutup");
 
-            txt_infojudul.setText("Biar makin amanðŸ”’");
+            txt_infojudul.setText("Biar makin aman🔒");
             txt_infojuduldetail.setText(status + " " + pesan);
 
             btn_infokanan.setOnClickListener(new View.OnClickListener() {
@@ -1267,7 +1267,7 @@ public class MainActivity extends AppCompatActivity {
             txt_infokiri.setText("Nanti");
 
             txt_infojudul.setText("Izinkan Notifikasi");
-            txt_infojuduldetail.setText("Butuh izin dari perangkat kamu agar pesaku bisa mengirimkan notifikasi terbaru");
+            txt_infojuduldetail.setText("Butuh izin dari perangkat kamu agar wakafcorner bisa mengirimkan notifikasi terbaru");
 
 
             btn_infokanan.setOnClickListener(new View.OnClickListener() {

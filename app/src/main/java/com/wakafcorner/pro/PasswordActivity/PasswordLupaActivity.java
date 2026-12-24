@@ -451,7 +451,7 @@ public class PasswordLupaActivity extends AppCompatActivity {
             TextView txt_infokanan = bottomSheetView.findViewById(R.id.txt_infokanan);
 
             txt_infojudul.setText("Kominfo");
-            txt_infojuduldetail.setText("pesaku diawasi oleh kementrian komunikasi dan informatika sebagai salah satu layanan untuk usaha atau perorangan di Indonesia yang aman, nyaman, dan terpercaya.");
+            txt_infojuduldetail.setText("Wakafcorner diawasi oleh kementrian komunikasi dan informatika sebagai salah satu layanan untuk usaha atau perorangan di Indonesia yang aman, nyaman, dan terpercaya.");
 
             txt_infokanan.setText("Tutup");
 
@@ -498,7 +498,7 @@ public class PasswordLupaActivity extends AppCompatActivity {
             txt_infokiri.setText("Tutup");
 
             txt_infojudul.setText("Lihat harga!");
-            txt_infojuduldetail.setText("Hai, calon pengguna pesaku. Berikut kami lampirkan harga produk-produk di official website pesaku agar kamu bisa yakin menggunakan pesaku kedepannya. Terimaksih telah mendownload pesaku!.");
+            txt_infojuduldetail.setText("Hai, calon pengguna wakafcorner. Berikut kami lampirkan harga produk-produk di official website wakafcorner agar kamu bisa yakin menggunakan wakafcorner kedepannya. Terimaksih telah mendownload wakafcorner!.");
 
 
             btn_infokanan.setOnClickListener(new View.OnClickListener() {

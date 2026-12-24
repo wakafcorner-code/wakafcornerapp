@@ -41,7 +41,7 @@
             android:layout_marginTop="-3dp"
             android:fontFamily="@font/light"
             android:gravity="center"
-            android:text="Hubungi customer service pesaku, kami akan bantu kamu dengan sepenuh hati."
+            android:text="Hubungi customer service wakafcorner, kami akan bantu kamu dengan sepenuh hati."
             android:textColor="@color/hitam"
             android:textSize="12dp" />
 

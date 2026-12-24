@@ -307,7 +307,7 @@
                                 android:background="@android:color/transparent"
                                 android:fontFamily="@font/light"
                                 android:gravity="center"
-                                android:text="Transaksi kamu aman dan dilindungi oleh pesaku"
+                                android:text="Transaksi kamu aman dan dilindungi oleh wakafcorner"
                                 android:textColor="@color/hitam"
                                 android:textSize="11dp" />
 

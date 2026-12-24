@@ -42,7 +42,6 @@ import com.wakafcorner.pro.KYC.KycActivity;
 import com.wakafcorner.pro.R;
 import com.wakafcorner.pro.Utility.Bearer;
 import com.wakafcorner.pro.Utility.Key;
-import com.wakafcorner.pro.Utility.PaymentGateway.PaymentGatewayHelper;
 import com.wakafcorner.pro.Utility.PinTransaksi.PinTransaksiCek;
 import com.wakafcorner.pro.Utility.PinTransaksi.PinTransaksiMasukkan;
 import com.wakafcorner.pro.Utility.RandomKey;
@@ -338,51 +337,6 @@ public class TransferRincianActivity extends AppCompatActivity {
 
     //AKSI
     private void aksi_transfer() {
-        String tujuanNamaLower = str_trx_transfer_tujuan_nama != null ? str_trx_transfer_tujuan_nama.toLowerCase() : "";
-        String providerParam = getIntent().getStringExtra("provider");
-        if (providerParam == null) providerParam = "";
-        String providerLower = providerParam.toLowerCase();
-
-        if (tujuanNamaLower.contains("doku") || providerLower.contains("doku") ||
-                tujuanNamaLower.contains("midtrans") || providerLower.contains("midtrans") ||
-                tujuanNamaLower.contains("xendit") || providerLower.contains("xendit")) {
-
-            String provider = "midtrans";
-            if (tujuanNamaLower.contains("doku") || providerLower.contains("doku")) {
-                provider = "doku";
-            } else if (tujuanNamaLower.contains("xendit") || providerLower.contains("xendit")) {
-                provider = "xendit";
-            }
-
-            String referenceId = "TRX-" + System.currentTimeMillis();
-            String amount = str_trx_transfer_jumlah;
-            String bankCode = str_trx_transfer_tujuan_kode;
-            String accountNumber = str_trx_transfer_tujuan_nomor;
-            String accountName = str_trx_transfer_tujuan_nama;
-            String description = "Transfer via " + provider.toUpperCase();
-            String email = str_mst_user_email;
-
-            btn_transaksi.setVisibility(View.GONE);
-            pgr_loading.setVisibility(View.VISIBLE);
-
-            PaymentGatewayHelper.processTransfer(TransferRincianActivity.this, provider, referenceId, amount, bankCode, accountNumber, accountName, description, email, new PaymentGatewayHelper.PaymentGatewayCallback() {
-                @Override
-                public void onSuccess(String status, String message, String paymentUrl, org.json.JSONObject data) {
-                    btn_transaksi.setVisibility(View.VISIBLE);
-                    pgr_loading.setVisibility(View.GONE);
-                    dialog_error("001", message);
-                }
-
-                @Override
-                public void onError(String errorMessage) {
-                    btn_transaksi.setVisibility(View.VISIBLE);
-                    pgr_loading.setVisibility(View.GONE);
-                    dialog_error("400", errorMessage);
-                }
-            });
-            return;
-        }
-
         //GENERATE TOKEN BAREAR
         final String str_token_bearer = Bearer.generateToken();
 

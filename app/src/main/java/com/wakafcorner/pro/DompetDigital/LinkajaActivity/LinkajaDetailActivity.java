@@ -304,7 +304,7 @@ public class LinkajaDetailActivity extends AppCompatActivity {
                 @Override
                 public void onClick(View v) {
                     if (checkPermissionsFile()) {
-                        aksi_download(Pdf.getAppPath(LinkajaDetailActivity.this) + "pesaku.pdf");
+                        aksi_download(Pdf.getAppPath(LinkajaDetailActivity.this) + "wakafcorner.pdf");
                     } else {
                         dialog_izin_file();
                     }
@@ -764,7 +764,7 @@ public class LinkajaDetailActivity extends AppCompatActivity {
             //PRINT
             PrintManager printManager = (PrintManager) getSystemService(Context.PRINT_SERVICE);
             try {
-                Pdf printDocumentAdapter = new Pdf(LinkajaDetailActivity.this, Pdf.getAppPath(LinkajaDetailActivity.this) + "pesaku.pdf");
+                Pdf printDocumentAdapter = new Pdf(LinkajaDetailActivity.this, Pdf.getAppPath(LinkajaDetailActivity.this) + "wakafcorner.pdf");
                 printManager.print("Document", printDocumentAdapter, new PrintAttributes.Builder().build());
             } catch (Exception ex) {
                 Toast.makeText(getApplicationContext(), "Gagal cetak pdf", Toast.LENGTH_SHORT).show();

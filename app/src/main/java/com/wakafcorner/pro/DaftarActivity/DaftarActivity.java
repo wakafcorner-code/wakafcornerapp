@@ -113,6 +113,13 @@ public class DaftarActivity extends AppCompatActivity {
             //SESSION
             session = new Session(this);
 
+            getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+                @Override
+                public void handleOnBackPressed() {
+                    finish();
+                }
+            });
+
             //VARIABLE
             txt_mst_user_nama_lengkap = findViewById(R.id.txt_mst_user_nama_lengkap);
             txt_mst_user_nomor_hp = findViewById(R.id.txt_mst_user_nomor_hp);
@@ -154,13 +161,6 @@ public class DaftarActivity extends AppCompatActivity {
                 }
             });
 
-            getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
-                @Override
-                public void handleOnBackPressed() {
-                    handleBackNavigation();
-                }
-            });
-
         } catch (Exception e) {
             e.printStackTrace();
             FirebaseCrashlytics.getInstance().recordException(e);
@@ -168,24 +168,24 @@ public class DaftarActivity extends AppCompatActivity {
 
     }
 
-    private void handleBackNavigation() {
-        try {
-            Intent intent = new Intent(DaftarActivity.this, AwalActivity.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-            startActivity(intent);
-            overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right);
-            finish();
-        } catch (Exception e) {
-            e.printStackTrace();
-            FirebaseCrashlytics.getInstance().recordException(e);
-        }
-    }
-
-    @SuppressWarnings("deprecation")
     @Override
     public void onBackPressed() {
         super.onBackPressed();
-        handleBackNavigation();
+        try {
+            Intent intent = new Intent(DaftarActivity.this, AwalActivity.class);
+            if (Build.VERSION.SDK_INT > 23) {
+                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                startActivity(intent);
+                overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right);
+                finish();
+            } else {
+                startActivity(intent);
+                finish();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            FirebaseCrashlytics.getInstance().recordException(e);
+        }
     }
 
     //CEK EMAIL

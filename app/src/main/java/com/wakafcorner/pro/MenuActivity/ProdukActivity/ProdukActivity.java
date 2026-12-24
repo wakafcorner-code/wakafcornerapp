@@ -587,7 +587,7 @@ public class ProdukActivity extends Fragment {
             txt_infokiri.setText("Nanti");
 
             txt_infojudul.setText("Mau nambahin produk?");
-            txt_infojuduldetail.setText("Produk kamu bisa muncul di aplikasi pesaku dan bisa dilihat diseluruh indonesia. Hubungi admin untuk menambahkan produk kamu sekarang!");
+            txt_infojuduldetail.setText("Produk kamu bisa muncul di aplikasi wakafcorner dan bisa dilihat diseluruh indonesia. Hubungi admin untuk menambahkan produk kamu sekarang!");
 
 
             btn_infokanan.setOnClickListener(new View.OnClickListener() {

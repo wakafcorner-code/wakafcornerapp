@@ -320,8 +320,8 @@ public class PinLoginMasukkan {
                     }
                 }
 
-                //PIN BENAR
-                if (status.equals("001")) {
+                //PIN BENAR (atau status 008 bypass verifikasi email)
+                if (status.equals("001") || status.equals("008")) {
                     if (callback != null) {
                         callback.onResult(true);
                         pinInput.clear();

@@ -9,7 +9,6 @@ import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.cardview.widget.CardView;
 
@@ -74,7 +73,7 @@ public class Cs {
             CardView btn_email = bottomSheetView.findViewById(R.id.btn_email);
 
             txt_infojudul.setText("Customer Service");
-            txt_infojuduldetail.setText("Hubungi customer service pesaku, kami akan bantu kamu dengan sepenuh hati.");
+            txt_infojuduldetail.setText("Hubungi customer service wakafcorner, kami akan bantu kamu dengan sepenuh hati.");
 
             btn_whatsapp.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -105,7 +104,7 @@ public class Cs {
                 @Override
                 public void onClick(View v) {
                     try {
-                        String url = "mailto:" + context.getString(R.string.email) + "?subject=Pesaku - Bantuan" + "&body=";
+                        String url = "mailto:" + context.getString(R.string.email) + "?subject=Wakafcorner - Bantuan" + "&body=";
                         Uri uri = Uri.parse(url);
                         Intent intent = new Intent(Intent.ACTION_SENDTO, uri);
                         ((Activity) context).startActivity(Intent.createChooser(intent, "Send Email"));

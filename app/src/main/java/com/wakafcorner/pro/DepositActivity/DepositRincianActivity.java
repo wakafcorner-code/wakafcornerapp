@@ -397,20 +397,20 @@ public class DepositRincianActivity extends AppCompatActivity {
                         // Untuk Android 10+
                         ContentResolver resolver = getContentResolver();
                         ContentValues contentValues = new ContentValues();
-                        contentValues.put(MediaStore.MediaColumns.DISPLAY_NAME, "QRIS-PESAKU.png");
+                        contentValues.put(MediaStore.MediaColumns.DISPLAY_NAME, "QRIS-WAKAFCORNER.png");
                         contentValues.put(MediaStore.MediaColumns.MIME_TYPE, "image/png");
-                        contentValues.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Pesaku");
+                        contentValues.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Wakafcorner");
 
                         Uri imageUri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, contentValues);
                         fos = resolver.openOutputStream(imageUri);
                     } else {
                         // Untuk Android 9 ke bawah
-                        File storageDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "Pesaku");
+                        File storageDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "Wakafcorner");
                         if (!storageDir.exists()) {
                             storageDir.mkdirs();
                         }
 
-                        String fileName = "QRIS-PESAKU.png";
+                        String fileName = "QRIS-WAKAFCORNER.png";
                         File imageFile = new File(storageDir, fileName);
                         fos = new FileOutputStream(imageFile);
                     }
@@ -426,16 +426,16 @@ public class DepositRincianActivity extends AppCompatActivity {
                 runOnUiThread(() -> {
                     progressDialog.dismiss();
                     if (finalSuccess) {
-                        Toast.makeText(this, "QR Code berhasil disimpan âœ…", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, "QR Code berhasil disimpan ✅", Toast.LENGTH_SHORT).show();
                     } else {
-                        Toast.makeText(this, "Gagal menyimpan QR Code âŽ", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, "Gagal menyimpan QR Code ❎", Toast.LENGTH_SHORT).show();
                     }
                 });
 
             } catch (WriterException e) {
                 runOnUiThread(() -> {
                     progressDialog.dismiss();
-                    Toast.makeText(this, "Gagal membuat QR Code âŽ: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, "Gagal membuat QR Code ❎: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                 });
             }
         }).start();

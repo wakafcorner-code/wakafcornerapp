@@ -187,7 +187,7 @@
                                         android:background="@android:color/transparent"
                                         android:fontFamily="@font/light"
                                         android:gravity="left|top"
-                                        android:text="Nomor HP tujuan yang sudah terdaftar di pesaku"
+                                        android:text="Nomor HP tujuan yang sudah terdaftar di wakafcorner"
                                         android:textColor="@color/hitam"
                                         android:textSize="10dp" />
 
@@ -434,7 +434,7 @@
                                             android:layout_gravity="left|top"
                                             android:fontFamily="@font/light"
                                             android:gravity="left|top"
-                                            android:text="Transfer saldo pesaku kamu ke pengguna pesaku lainnya. Minimal jumlah transfer adalah 1 rupiah hingga 1.000.000 rupiah"
+                                            android:text="Transfer saldo wakafcorner kamu ke pengguna wakafcorner lainnya. Minimal jumlah transfer adalah 1 rupiah hingga 1.000.000 rupiah"
                                             android:textColor="@color/hitam"
                                             android:textSize="11dp" />
                                     </LinearLayout>

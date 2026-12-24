@@ -9,7 +9,6 @@ import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.cardview.widget.CardView;
 
@@ -74,7 +73,7 @@ public class Kendala {
             CardView btn_email = bottomSheetView.findViewById(R.id.btn_email);
 
             txt_infojudul.setText("Ada Kendala?");
-            txt_infojuduldetail.setText("Laporkan kendala kamu ke customer service pesaku, kami akan bantu kamu dengan sepenuh hati.");
+            txt_infojuduldetail.setText("Laporkan kendala kamu ke customer service wakafcorner, kami akan bantu kamu dengan sepenuh hati.");
 
             btn_whatsapp.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -109,7 +108,7 @@ public class Kendala {
                 @Override
                 public void onClick(View v) {
                     try {
-                        String url = "mailto:" + context.getString(R.string.email) + "?subject=Pesaku - Bantuan" + "&body=Kendala\n" +
+                        String url = "mailto:" + context.getString(R.string.email) + "?subject=Wakafcorner - Bantuan" + "&body=Kendala\n" +
                                 kode_transaksi + "\n" +
                                 nomor + "\n" +
                                 nama + "\n" +

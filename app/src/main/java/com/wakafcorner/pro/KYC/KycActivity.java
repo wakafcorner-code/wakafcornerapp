@@ -32,7 +32,6 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
-import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -800,7 +799,7 @@ public class KycActivity extends AppCompatActivity {
         int bulan = Integer.parseInt(tanggalLahir.substring(2, 4));
         int tahun = Integer.parseInt(tanggalLahir.substring(4, 6));
 
-        // Jika tanggal > 40, berarti perempuan â†’ kurangi 40
+        // Jika tanggal > 40, berarti perempuan → kurangi 40
         if (tanggal > 40) {
             tanggal -= 40;
         }
@@ -914,7 +913,7 @@ public class KycActivity extends AppCompatActivity {
             TextView txt_infokanan = bottomSheetView.findViewById(R.id.txt_infokanan);
             txt_infokanan.setText("Tutup");
 
-            txt_infojudul.setText("Upgrade Akun Kamu Gagal ðŸ˜ž");
+            txt_infojudul.setText("Upgrade Akun Kamu Gagal 😞");
             txt_infojuduldetail.setText(status + " " + pesan);
 
 
@@ -983,7 +982,7 @@ public class KycActivity extends AppCompatActivity {
             TextView txt_infokanan = bottomSheetView.findViewById(R.id.txt_infokanan);
             txt_infokanan.setText("Tutup");
 
-            txt_infojudul.setText("Foto-nya belum di ambil ðŸ˜ž");
+            txt_infojudul.setText("Foto-nya belum di ambil 😞");
             txt_infojuduldetail.setText(status + " " + pesan);
 
             btn_infokanan.setOnClickListener(new View.OnClickListener() {
@@ -1047,7 +1046,7 @@ public class KycActivity extends AppCompatActivity {
             CardView btn_infokanan = bottomSheetView.findViewById(R.id.btn_infokanan);
             TextView txt_infokanan = bottomSheetView.findViewById(R.id.txt_infokanan);
 
-            txt_infojudul.setText("Harap tunggu sebentarâœ‹");
+            txt_infojudul.setText("Harap tunggu sebentar✋");
             txt_infojuduldetail.setText(status + " " + pesan);
 
             txt_infokanan.setText("Oke");

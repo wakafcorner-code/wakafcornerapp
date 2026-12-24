@@ -27,14 +27,14 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.google.firebase.crashlytics.FirebaseCrashlytics;
-import com.wakafcorner.pro.R;
-import com.wakafcorner.pro.Utility.Server;
-import com.wakafcorner.pro.Utility.URLImageParser;
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayer;
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.listeners.AbstractYouTubePlayerListener;
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.views.YouTubePlayerView;
 import com.squareup.picasso.Picasso;
 import com.squareup.picasso.Target;
+import com.wakafcorner.pro.R;
+import com.wakafcorner.pro.Utility.Server;
+import com.wakafcorner.pro.Utility.URLImageParser;
 
 public class BannerDetail extends AppCompatActivity {
 
@@ -252,6 +252,7 @@ public class BannerDetail extends AppCompatActivity {
         }
     }
 
+    @SuppressLint("GestureBackNavigation")
     @Override
     public void onBackPressed() {
         super.onBackPressed();

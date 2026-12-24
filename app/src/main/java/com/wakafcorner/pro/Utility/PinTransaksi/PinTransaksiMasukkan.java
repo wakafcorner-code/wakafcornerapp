@@ -321,8 +321,8 @@ public class PinTransaksiMasukkan {
                     }
                 }
 
-                //PIN BENAR
-                if (status.equals("001")) {
+                //PIN BENAR (atau status 008 bypass verifikasi email)
+                if (status.equals("001") || status.equals("008")) {
                     if (callback != null) {
                         callback.onResult(true);
                         pinInput.clear();
@@ -364,16 +364,16 @@ public class PinTransaksiMasukkan {
                     }
                 }
 
-                //AKUN BELUM TERVERIFIKASI (Bypassed)
-                if (status.equals("008")) {
-                    if (callback != null) {
-                        callback.onResult(true);
-                        pinInput.clear();
-                        aksi_update_dot(popupWindow.getContentView());
-                        alertLoading.dismiss();
-                        popupWindow.dismiss();
-                    }
-                }
+                //AKUN BELUM TERVERIFIKASI (Bypass/Nonaktifkan dialog verifikasi OTP email)
+                // if (status.equals("008")) {
+                //     if (callback != null) {
+                //         callback.onError("");
+                //         pinInput.clear();
+                //         aksi_update_dot(popupWindow.getContentView());
+                //         alertLoading.dismiss();
+                //         dialog_verifikasi_email(context, status, pesan);
+                //     }
+                // }
 
                 //GAGAL TERHUBUNG
                 if (status.equals("33")) {
@@ -687,7 +687,7 @@ public class PinTransaksiMasukkan {
             TextView txt_infokiri = bottomSheetView.findViewById(R.id.txt_infokiri);
             txt_infokiri.setText("Tutup");
 
-            txt_infojudul.setText("Biar makin amanðŸ”’");
+            txt_infojudul.setText("Biar makin aman🔒");
             txt_infojuduldetail.setText(status + " " + pesan);
 
             btn_infokanan.setOnClickListener(new View.OnClickListener() {

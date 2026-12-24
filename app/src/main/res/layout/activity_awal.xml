@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/activity_root"
     android:layout_width="match_parent"
-    android:layout_height="match_parent" android:id="@+id/activity_root">
+    android:layout_height="match_parent"
+    android:background="#F8FAFC">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -14,10 +16,10 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
+            <!-- Top Background Section -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_weight="1"
                 android:background="@color/biru_cyan"
                 android:gravity="center"
                 android:orientation="vertical">
@@ -25,58 +27,47 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:layout_gravity="center"
-                    android:layout_marginLeft="10dp"
-                    android:layout_marginRight="10dp"
-                    android:layout_marginBottom="220dp"
+                    android:layout_marginBottom="240dp"
                     android:gravity="center"
-                    android:orientation="vertical">
-
+                    android:orientation="vertical"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_gravity="center"
-                        android:layout_marginLeft="10dp"
-                        android:layout_marginRight="10dp"
-                        android:layout_marginBottom="-50dp"
+                        android:layout_height="0dp"
                         android:layout_weight="1"
                         android:gravity="center"
                         android:orientation="vertical">
 
                         <ImageView
-                            android:layout_width="190dp"
-                            android:layout_height="39dp"
+                            android:layout_width="240dp"
+                            android:layout_height="90dp"
                             android:layout_gravity="center"
-                            android:background="@drawable/icon" />
+                            android:background="@drawable/icon"
+                            android:importantForAccessibility="no" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
+                            android:layout_marginTop="8dp"
                             android:fontFamily="@font/semibold"
-                            android:text="Satu klik banyak manfaat"
-                            android:textColor="@color/hitam"
-                            android:textSize="16dp" />
+                            android:text="Rp100 Per Transaksi, Abadi Manfaatnya."
+                            android:textColor="#0F172A"
+                            android:textSize="14sp" />
                     </LinearLayout>
 
+                    <!-- Feature Badges -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginLeft="10dp"
-                        android:layout_marginRight="10dp"
-                        android:layout_marginBottom="15dp"
                         android:gravity="center"
                         android:orientation="vertical">
 
                         <LinearLayout
-                            android:layout_width="match_parent"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginRight="10dp"
-                            android:layout_marginBottom="10dp"
+                            android:layout_marginBottom="12dp"
                             android:gravity="center"
                             android:orientation="horizontal">
 
@@ -84,264 +75,210 @@
                                 android:id="@+id/linear_kominfo"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_gravity="center"
-                                android:layout_marginLeft="10dp"
-                                android:layout_marginRight="10dp"
-                                android:gravity="top"
-                                android:orientation="vertical">
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:orientation="horizontal"
+                                android:padding="8dp">
 
                                 <ImageView
-                                    android:layout_width="30dp"
-                                    android:layout_height="30dp"
-                                    android:layout_gravity="center"
-                                    android:background="@drawable/ic_kominfo" />
+                                    android:layout_width="32dp"
+                                    android:layout_height="24dp"
+                                    android:background="@drawable/ic_komdigi"
+                                    android:importantForAccessibility="no" />
 
                                 <LinearLayout
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
+                                    android:layout_marginStart="8dp"
                                     android:orientation="vertical">
 
                                     <TextView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:layout_marginLeft="3dp"
-                                        android:fontFamily="@font/light"
-                                        android:gravity="center"
+                                        android:fontFamily="@font/regular"
                                         android:text="Diawasi oleh"
-                                        android:textColor="@color/hitam"
-                                        android:textSize="10dp" />
+                                        android:textColor="#64748B"
+                                        android:textSize="10sp" />
 
                                     <TextView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:layout_marginLeft="3dp"
-                                        android:layout_marginTop="-5dp"
-                                        android:fontFamily="@font/semibold"
-                                        android:text="Kominfo"
-                                        android:textColor="@color/hitam"
-                                        android:textSize="14dp" />
-
-
+                                        android:fontFamily="@font/bold"
+                                        android:text="Komdigi"
+                                        android:textColor="#0F172A"
+                                        android:textSize="13sp" />
                                 </LinearLayout>
-
                             </LinearLayout>
 
                             <View
                                 android:layout_width="1dp"
-                                android:layout_height="match_parent"
-                                android:background="@color/gray" />
+                                android:layout_height="32dp"
+                                android:layout_marginStart="16dp"
+                                android:layout_marginEnd="16dp"
+                                android:background="#CBD5E1" />
 
                             <LinearLayout
                                 android:id="@+id/linear_harga"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_gravity="center"
-                                android:layout_marginLeft="10dp"
-                                android:layout_marginRight="10dp"
-                                android:gravity="top"
-                                android:orientation="vertical">
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:orientation="horizontal"
+                                android:padding="8dp">
 
                                 <ImageView
-                                    android:layout_width="30dp"
-                                    android:layout_height="30dp"
-                                    android:layout_gravity="center"
-                                    android:background="@drawable/ic_harga" />
+                                    android:layout_width="28dp"
+                                    android:layout_height="28dp"
+                                    android:background="@drawable/ic_harga"
+                                    android:importantForAccessibility="no" />
 
                                 <LinearLayout
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
+                                    android:layout_marginStart="8dp"
                                     android:orientation="vertical">
 
                                     <TextView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:layout_marginLeft="3dp"
-                                        android:fontFamily="@font/light"
-                                        android:text="Lihat harga"
-                                        android:textColor="@color/hitam"
-                                        android:textSize="10dp" />
+                                        android:fontFamily="@font/regular"
+                                        android:text="Lihat Harga"
+                                        android:textColor="#64748B"
+                                        android:textSize="10sp" />
 
                                     <TextView
-                                        android:layout_width="match_parent"
+                                        android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:layout_marginLeft="3dp"
-                                        android:layout_marginTop="-5dp"
-                                        android:fontFamily="@font/semibold"
-                                        android:gravity="center"
+                                        android:fontFamily="@font/bold"
                                         android:text="Produk"
-                                        android:textColor="@color/hitam"
-                                        android:textSize="14dp" />
-
-
+                                        android:textColor="#0F172A"
+                                        android:textSize="13sp" />
                                 </LinearLayout>
-
                             </LinearLayout>
                         </LinearLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:fontFamily="@font/regular"
-                            android:layout_marginTop="0dp"
-                            android:layout_marginBottom="10dp"
-                            android:layout_marginLeft="15dp"
-                            android:layout_marginRight="15dp"
-                            android:gravity="center"
-                            android:text="PT PESAKU DIGITAL SOLUTION"
-                            android:textColor="@color/hitam"
-                            android:textSize="10dp" />
-
+                            android:layout_marginBottom="12dp"
+                            android:fontFamily="@font/medium"
+                            android:text="PT DIGITAL WAKAF INDONESIA"
+                            android:textColor="#64748B"
+                            android:textSize="11sp" />
                     </LinearLayout>
-
                 </LinearLayout>
-
-
             </LinearLayout>
 
+            <!-- Bottom Sheet Floating Area -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="235dp"
+                android:layout_height="260dp"
                 android:layout_gravity="bottom"
                 android:background="@drawable/rounded_awal"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:paddingStart="24dp"
+                android:paddingTop="24dp"
+                android:paddingEnd="24dp"
+                android:paddingBottom="16dp">
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="center"
-                    android:layout_marginLeft="15dp"
-                    android:layout_marginRight="15dp"
-                    android:layout_weight="1"
-                    android:gravity="left"
-                    android:orientation="vertical">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/bold"
+                    android:text="Selamat Datang ✨"
+                    android:textColor="#0F172A"
+                    android:textSize="22sp" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="20dp"
-                        android:fontFamily="@font/bold"
-                        android:text="Selamat Datang"
-                        android:textColor="@color/hitam"
-                        android:textSize="22dp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="-4dp"
-                        android:fontFamily="@font/light"
-                        android:text="Pesaku adalah platform transaksi digital dengan lebih dari 2000+ produk digital yang bisa kamu beli dengan harga yang murah!"
-                        android:textColor="@color/hitam"
-                        android:textSize="13dp" />
-                </LinearLayout>
-
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="@font/regular"
+                    android:text="Setiap satu transaksi yang dilakukan melalui platform ini, terdapat dana sebesar Rp100 yang dialokasikan untuk wakaf."
+                    android:textColor="#64748B"
+                    android:textSize="13sp" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="bottom"
-                    android:layout_marginLeft="15dp"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginRight="15dp"
-                    android:layout_marginBottom="10dp"
-                    android:clickable="false"
-                    android:gravity="bottom"
+                    android:layout_marginTop="20dp"
                     android:orientation="horizontal">
 
-
-                    <androidx.cardview.widget.CardView xmlns:app="http://schemas.android.com/apk/res-auto"
+                    <androidx.cardview.widget.CardView
                         android:id="@+id/btn_daftar"
-                        android:layout_width="wrap_content"
-                        android:layout_height="50dp"
-                        android:layout_marginRight="5dp"
-                        android:layout_weight="0.1"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
                         android:clickable="true"
                         android:focusable="true"
-                        app:cardCornerRadius="15dp"
+                        app:cardCornerRadius="16dp"
                         app:cardElevation="0dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:background="@drawable/border_tombol_putih"
-                            android:gravity="top|center"
-                            android:orientation="vertical">
+                            android:gravity="center">
 
                             <TextView
                                 android:id="@+id/txt_infokiri"
                                 android:layout_width="wrap_content"
-                                android:layout_height="match_parent"
-                                android:layout_marginLeft="10dp"
-                                android:layout_marginRight="10dp"
-                                android:background="@android:color/transparent"
+                                android:layout_height="wrap_content"
                                 android:ellipsize="end"
                                 android:fontFamily="@font/bold"
-                                android:gravity="center"
                                 android:maxLines="1"
                                 android:text="Daftar"
-                                android:textColor="@color/hitam"
-                                android:textSize="18dp"
-                                android:textStyle="bold" />
+                                android:textColor="#0F172A"
+                                android:textSize="16sp" />
                         </LinearLayout>
                     </androidx.cardview.widget.CardView>
 
-                    <androidx.cardview.widget.CardView xmlns:app="http://schemas.android.com/apk/res-auto"
+                    <androidx.cardview.widget.CardView
                         android:id="@+id/btn_login"
-                        android:layout_width="wrap_content"
-                        android:layout_height="50dp"
-                        android:layout_marginLeft="5dp"
-                        android:layout_weight="0.1"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
                         android:clickable="true"
                         android:focusable="true"
-                        app:cardCornerRadius="10dp"
+                        app:cardCornerRadius="16dp"
                         app:cardElevation="0dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:background="@drawable/border_tombol_biru"
-                            android:gravity="top|center"
-                            android:orientation="vertical">
+                            android:gravity="center">
 
                             <TextView
                                 android:id="@+id/txt_infokanan"
                                 android:layout_width="wrap_content"
-                                android:layout_height="match_parent"
-                                android:layout_marginLeft="10dp"
-                                android:layout_marginRight="10dp"
-                                android:background="@android:color/transparent"
+                                android:layout_height="wrap_content"
                                 android:ellipsize="end"
                                 android:fontFamily="@font/bold"
-                                android:gravity="center"
                                 android:maxLines="1"
-                                android:text="Login"
-                                android:textColor="#FFF"
-                                android:textSize="18dp"
-                                android:textStyle="bold" />
+                                android:text="Masuk"
+                                android:textColor="#FFFFFF"
+                                android:textSize="16sp" />
                         </LinearLayout>
                     </androidx.cardview.widget.CardView>
-
                 </LinearLayout>
 
                 <TextView
                     android:id="@+id/txt_kebijakan"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center"
+                    android:layout_marginTop="16dp"
                     android:fontFamily="@font/regular"
-                    android:layout_marginTop="5dp"
-                    android:layout_marginBottom="10dp"
-                    android:layout_marginLeft="15dp"
-                    android:layout_marginRight="15dp"
                     android:gravity="center"
-                    android:text="Dengan login atau mendaftar berarti kamu setuju dengan syarat dan ketentuan layanan serta kebijakan privasi pesaku"
-                    android:textColor="@color/hitam"
-                    android:textSize="10dp" />
-
+                    android:text="Dengan login atau mendaftar berarti kamu setuju dengan syarat &amp; ketentuan serta kebijakan privasi wakafcorner"
+                    android:textColor="#94A3B8"
+                    android:textSize="10sp" />
             </LinearLayout>
         </FrameLayout>
-
-
     </LinearLayout>
 
 </RelativeLayout>

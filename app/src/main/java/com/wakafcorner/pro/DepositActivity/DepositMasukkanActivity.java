@@ -155,6 +155,13 @@ public class DepositMasukkanActivity extends AppCompatActivity {
         }
 
 
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                finish();
+            }
+        });
+
         //SESSION CHECK LOGIN
         try {
             session = new Session(this);
@@ -414,34 +421,26 @@ public class DepositMasukkanActivity extends AppCompatActivity {
                 }
             });
 
-            getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
-                @Override
-                public void handleOnBackPressed() {
-                    handleBackNavigation();
-                }
-            });
-
         } catch (Exception e) {
             e.printStackTrace();
             FirebaseCrashlytics.getInstance().recordException(e);
         }
     }
 
-    private void handleBackNavigation() {
-        try {
-            overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right);
-            finish();
-        } catch (Exception e) {
-            e.printStackTrace();
-            FirebaseCrashlytics.getInstance().recordException(e);
-        }
-    }
-
-    @SuppressWarnings("deprecation")
     @Override
     public void onBackPressed() {
         super.onBackPressed();
-        handleBackNavigation();
+        try {
+            if (Build.VERSION.SDK_INT > 23) {
+                overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right);
+                finish();
+            } else {
+                finish();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            FirebaseCrashlytics.getInstance().recordException(e);
+        }
     }
 
     //AKSI

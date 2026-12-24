@@ -77,10 +77,6 @@ public class Server {
     public static final String api_deposit_activity_masukkan_manual = BuildConfig.api_deposit_activity_masukkan_manual;
     public static final String api_deposit_activity_transaksi_manual = BuildConfig.api_deposit_activity_transaksi_manual;
 
-    //PAYMENT GATEWAY
-    public static final String api_payment_gateway_topup = BuildConfig.api_payment_gateway_topup;
-    public static final String api_payment_gateway_transfer = BuildConfig.api_payment_gateway_transfer;
-
     //TRANSFER ACTIVITY
     public static final String api_transfer_activity_masukkan = BuildConfig.api_transfer_activity_masukkan;
     public static final String api_transfer_activity_cek = BuildConfig.api_transfer_activity_cek;
@@ -486,6 +482,10 @@ public class Server {
     public static final String api_gambar_riwayat = BuildConfig.api_gambar_riwayat;
     public static final String api_gambar_kategori = BuildConfig.api_gambar_kategori;
     public static final String api_gambar_produk = BuildConfig.api_gambar_produk;
+
+    //PAYMENT GATEWAY
+    public static final String api_payment_gateway_topup = BuildConfig.api_payment_gateway_topup;
+    public static final String api_payment_gateway_transfer = BuildConfig.api_payment_gateway_transfer;
 }
 
 

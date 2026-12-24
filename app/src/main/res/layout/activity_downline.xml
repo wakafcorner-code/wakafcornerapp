@@ -74,7 +74,7 @@
                         android:layout_marginTop="2dp"
                         android:fontFamily="@font/bold"
                         android:gravity="left"
-                        android:text="Daftar\nDownline"
+                        android:text="Daftar\nMitra Kebaikan"
                         android:textColor="@color/putih"
                         android:textScaleX="1"
                         android:textSize="20dp" />

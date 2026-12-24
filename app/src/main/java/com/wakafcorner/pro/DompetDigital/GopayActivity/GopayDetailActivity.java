@@ -304,7 +304,7 @@ public class GopayDetailActivity extends AppCompatActivity {
                 @Override
                 public void onClick(View v) {
                     if (checkPermissionsFile()) {
-                        aksi_download(Pdf.getAppPath(GopayDetailActivity.this) + "pesaku.pdf");
+                        aksi_download(Pdf.getAppPath(GopayDetailActivity.this) + "wakafcorner.pdf");
                     } else {
                         dialog_izin_file();
                     }
@@ -765,7 +765,7 @@ public class GopayDetailActivity extends AppCompatActivity {
             //PRINT
             PrintManager printManager = (PrintManager) getSystemService(Context.PRINT_SERVICE);
             try {
-                Pdf printDocumentAdapter = new Pdf(GopayDetailActivity.this, Pdf.getAppPath(GopayDetailActivity.this) + "pesaku.pdf");
+                Pdf printDocumentAdapter = new Pdf(GopayDetailActivity.this, Pdf.getAppPath(GopayDetailActivity.this) + "wakafcorner.pdf");
                 printManager.print("Document", printDocumentAdapter, new PrintAttributes.Builder().build());
             } catch (Exception ex) {
                 Toast.makeText(getApplicationContext(), "Gagal cetak pdf", Toast.LENGTH_SHORT).show();

@@ -285,7 +285,7 @@
                                             android:background="@android:color/transparent"
                                             android:fontFamily="@font/light"
                                             android:gravity="left|top"
-                                            android:text="Alamat email tidak bisa diganti, untuk mengganti alamat email silahkan hubungi customer service pesaku"
+                                            android:text="Alamat email tidak bisa diganti, untuk mengganti alamat email silahkan hubungi customer service wakafcorner"
                                             android:textColor="@color/hitam"
                                             android:textSize="10dp" />
 

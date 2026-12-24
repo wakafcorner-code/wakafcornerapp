@@ -40,13 +40,14 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.google.firebase.crashlytics.FirebaseCrashlytics;
+import com.squareup.picasso.Picasso;
+import com.squareup.picasso.Target;
+import com.wakafcorner.pro.BuildConfig;
 import com.wakafcorner.pro.R;
 import com.wakafcorner.pro.Utility.Key;
 import com.wakafcorner.pro.Utility.Server;
 import com.wakafcorner.pro.Utility.Session;
 import com.wakafcorner.pro.Utility.URLImageParser;
-import com.squareup.picasso.Picasso;
-import com.squareup.picasso.Target;
 
 import java.io.ByteArrayOutputStream;
 import java.text.DecimalFormat;
@@ -310,13 +311,20 @@ public class ProdukDetailActivity extends BottomSheetDialogFragment {
                 try {
                     if (checkPermissionsFile()) {
                         try {
-                            aksi_bagikan("Temukan produknya di aplikasi *" + getString(R.string.app_name) + "*\n\n" +
-                                            "*" + str_mst_produk_nama + "*" +
-                                            "\n*Harga : Rp." + str_mst_produk_harga + "* \n" +
-                                            "*Satuan : " + str_mst_produk_satuan + "* \n\n" +
-                                            "Penjualnya :\n" +
+                            aksi_bagikan("Temukan produk terbaik pilihanmu di aplikasi *" + getString(R.string.app_name) + "* ✨\n\n" +
+                                            "📦 *" + str_mst_produk_nama + "*" +
+                                            "\n💰 *Harga : Rp " + str_mst_produk_harga + "*" +
+                                            "\n⚖️ *Satuan : " + str_mst_produk_satuan + "* \n\n" +
+                                            "👤 Penjual :\n" +
                                             "*" + str_mst_produk_nama_penjual + "*" + "\n" +
-                                            "Hubungi penjual dengan klik https://wa.me/62" + str_mst_produk_nohp_penjual + "\n"
+                                            "📱 Hubungi penjual: https://wa.me/62" + str_mst_produk_nohp_penjual + "\n\n" +
+                                            "--- Transaksi Sambil Berwakaf ---\n" +
+                                            "📥 Download Aplikasi di Play Store:\n" +
+                                            "https://play.google.com/store/apps/details?id=" + BuildConfig.APPLICATION_ID + "\n\n" +
+                                            "🌐 Kunjungi Website kami:\n" +
+                                            "https://wakafcorner.com\n\n" +
+                                            "*" + getString(R.string.app_name) + "*\n" +
+                                            "Transaksi Mudah, Wakaf Mengalir Pas. 🍃"
                                     , bitmap_img_mst_produk_foto);
                         } catch (Exception e) {
                             e.printStackTrace();

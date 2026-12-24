@@ -19,7 +19,6 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.cardview.widget.CardView;
@@ -40,12 +39,9 @@ import com.wakafcorner.pro.DepositActivity.DepositRincianActivity;
 import com.wakafcorner.pro.R;
 import com.wakafcorner.pro.Utility.Bearer;
 import com.wakafcorner.pro.Utility.Key;
-import com.wakafcorner.pro.Utility.PaymentGateway.PaymentGatewayHelper;
 import com.wakafcorner.pro.Utility.Server;
 import com.wakafcorner.pro.Utility.Session;
 import com.squareup.picasso.Picasso;
-
-import org.json.JSONObject;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -180,52 +176,7 @@ public class DepositPilihanAdapter extends RecyclerView.Adapter<DepositPilihanAd
             @Override
             public void onClick(View v) {
                 if (model.getMst_deposit_status().equals("0")) {
-                    String namaLower = model.getMst_deposit_nama() != null ? model.getMst_deposit_nama().toLowerCase() : "";
-                    String kodeLower = model.getMst_deposit_kode() != null ? model.getMst_deposit_kode().toLowerCase() : "";
-
-                    if (namaLower.contains("doku") || kodeLower.contains("doku") ||
-                            namaLower.contains("midtrans") || kodeLower.contains("midtrans") ||
-                            namaLower.contains("xendit") || kodeLower.contains("xendit")) {
-
-                        String provider = "midtrans";
-                        if (namaLower.contains("doku") || kodeLower.contains("doku")) {
-                            provider = "doku";
-                        } else if (namaLower.contains("xendit") || kodeLower.contains("xendit")) {
-                            provider = "xendit";
-                        }
-
-                        String orderId = "TOPUP-" + System.currentTimeMillis();
-                        String amount = str_trx_deposit_jumlah;
-                        String customerName = str_mst_user_nama_lengkap;
-                        String customerEmail = str_mst_user_email;
-                        String customerPhone = str_mst_user_nomor_hp;
-                        String description = "Topup Saldo via " + provider.toUpperCase();
-
-                        alert_loading();
-                        PaymentGatewayHelper.processTopup(mContext, provider, orderId, amount, customerName, customerEmail, customerPhone, description, new PaymentGatewayHelper.PaymentGatewayCallback() {
-                            @Override
-                            public void onSuccess(String status, String message, String paymentUrl, JSONObject data) {
-                                try {
-                                    if (alertLoading != null && alertLoading.isShowing()) {
-                                        alertLoading.dismiss();
-                                    }
-                                } catch (Exception e) {}
-                                Toast.makeText(mContext, message, Toast.LENGTH_SHORT).show();
-                            }
-
-                            @Override
-                            public void onError(String errorMessage) {
-                                try {
-                                    if (alertLoading != null && alertLoading.isShowing()) {
-                                        alertLoading.dismiss();
-                                    }
-                                } catch (Exception e) {}
-                                Toast.makeText(mContext, errorMessage, Toast.LENGTH_SHORT).show();
-                            }
-                        });
-                    } else {
-                        aksi_transaksi(encrypt(model.getMst_deposit_kode(), Key.key));
-                    }
+                    aksi_transaksi(encrypt(model.getMst_deposit_kode(), Key.key));
                 } else {
                     Toast.makeText(mContext, "Channel sedang gangguan", Toast.LENGTH_SHORT).show();
                 }

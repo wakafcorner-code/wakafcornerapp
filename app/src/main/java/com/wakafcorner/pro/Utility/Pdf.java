@@ -162,7 +162,7 @@ public class Pdf extends PrintDocumentAdapter {
             }
         } catch (Exception e) {
             writeResultCallback.onWriteFailed(e.getMessage());
-            Log.e("Pesaku ", e.getMessage());
+            Log.e("Wakafcorner ", e.getMessage());
             e.printStackTrace();
             FirebaseCrashlytics.getInstance().recordException(e);
         } finally {
@@ -170,7 +170,7 @@ public class Pdf extends PrintDocumentAdapter {
                 in.close();
                 out.close();
             } catch (IOException ex) {
-                Log.e("Pesaku ", "" + ex.getMessage());
+                Log.e("Wakafcorner ", "" + ex.getMessage());
             }
         }
     }

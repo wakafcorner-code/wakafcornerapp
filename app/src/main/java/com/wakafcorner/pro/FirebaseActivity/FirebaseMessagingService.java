@@ -86,11 +86,11 @@ public class FirebaseMessagingService extends com.google.firebase.messaging.Fire
             //For API 26+ you need to put some additional code like below:
             NotificationChannel mChannel;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                mChannel = new NotificationChannel("PESAKU", "PESAKU", NotificationManager.IMPORTANCE_HIGH);
+                mChannel = new NotificationChannel("WAKAFCORNER", "WAKAFCORNER", NotificationManager.IMPORTANCE_HIGH);
                 mChannel.setLightColor(Color.GRAY);
                 mChannel.enableLights(true);
                 mChannel.enableVibration(true);
-                mChannel.setDescription("PESAKU");
+                mChannel.setDescription("WAKAFCORNER");
                 AudioAttributes audioAttributes = new AudioAttributes.Builder()
                         .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                         .setUsage(AudioAttributes.USAGE_NOTIFICATION)
@@ -102,7 +102,7 @@ public class FirebaseMessagingService extends com.google.firebase.messaging.Fire
                 }
             }
 
-            NotificationCompat.Builder status = new NotificationCompat.Builder(getApplicationContext(), "PESAKU");
+            NotificationCompat.Builder status = new NotificationCompat.Builder(getApplicationContext(), "WAKAFCORNER");
             status.setAutoCancel(true)
                     .setWhen(System.currentTimeMillis())
                     .setSmallIcon(R.drawable.ic_notification)

@@ -833,7 +833,7 @@ public class PbbMasukkanActivity extends AppCompatActivity {
             txt_infokiri.setText("Nanti");
 
             txt_infojudul.setText("Izinkan akses");
-            txt_infojuduldetail.setText("pesaku butuh izin agar bisa memilih nomor HP dari kontak kamu");
+            txt_infojuduldetail.setText("wakafcorner butuh izin agar bisa memilih nomor HP dari kontak kamu");
 
 
             btn_infokiri.setOnClickListener(new View.OnClickListener() {

@@ -38,7 +38,6 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
-import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
@@ -325,7 +324,7 @@ public class GameDetailActivity extends AppCompatActivity {
                 @Override
                 public void onClick(View v) {
                     if (checkPermissionsFile()) {
-                        aksi_download(Pdf.getAppPath(GameDetailActivity.this) + "pesaku.pdf");
+                        aksi_download(Pdf.getAppPath(GameDetailActivity.this) + "wakafcorner.pdf");
                     } else {
                         dialog_izin_file();
                     }
@@ -776,7 +775,7 @@ public class GameDetailActivity extends AppCompatActivity {
             //PRINT
             PrintManager printManager = (PrintManager) getSystemService(Context.PRINT_SERVICE);
             try {
-                Pdf printDocumentAdapter = new Pdf(GameDetailActivity.this, Pdf.getAppPath(GameDetailActivity.this) + "pesaku.pdf");
+                Pdf printDocumentAdapter = new Pdf(GameDetailActivity.this, Pdf.getAppPath(GameDetailActivity.this) + "wakafcorner.pdf");
                 printManager.print("Document", printDocumentAdapter, new PrintAttributes.Builder().build());
             } catch (Exception ex) {
                 Toast.makeText(getApplicationContext(), "Gagal cetak pdf", Toast.LENGTH_SHORT).show();

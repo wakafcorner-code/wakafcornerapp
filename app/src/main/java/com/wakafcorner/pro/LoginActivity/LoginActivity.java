@@ -231,7 +231,7 @@ public class LoginActivity extends AppCompatActivity {
         int bulan = Integer.parseInt(tanggalLahir.substring(2, 4));
         int tahun = Integer.parseInt(tanggalLahir.substring(4, 6));
 
-        // Jika tanggal > 40, berarti perempuan â†’ kurangi 40
+        // Jika tanggal > 40, berarti perempuan → kurangi 40
         if (tanggal > 40) {
             tanggal -= 40;
         }

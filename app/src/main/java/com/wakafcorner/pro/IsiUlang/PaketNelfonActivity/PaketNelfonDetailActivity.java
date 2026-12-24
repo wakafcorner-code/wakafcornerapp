@@ -306,7 +306,7 @@ public class PaketNelfonDetailActivity extends AppCompatActivity {
                 @Override
                 public void onClick(View v) {
                     if (checkPermissionsFile()) {
-                        aksi_download(Pdf.getAppPath(PaketNelfonDetailActivity.this) + "pesaku.pdf");
+                        aksi_download(Pdf.getAppPath(PaketNelfonDetailActivity.this) + "wakafcorner.pdf");
                     } else {
                         dialog_izin_file();
                     }
@@ -778,7 +778,7 @@ public class PaketNelfonDetailActivity extends AppCompatActivity {
             //PRINT
             PrintManager printManager = (PrintManager) getSystemService(Context.PRINT_SERVICE);
             try {
-                Pdf printDocumentAdapter = new Pdf(PaketNelfonDetailActivity.this, Pdf.getAppPath(PaketNelfonDetailActivity.this) + "pesaku.pdf");
+                Pdf printDocumentAdapter = new Pdf(PaketNelfonDetailActivity.this, Pdf.getAppPath(PaketNelfonDetailActivity.this) + "wakafcorner.pdf");
                 printManager.print("Document", printDocumentAdapter, new PrintAttributes.Builder().build());
             } catch (Exception ex) {
                 Toast.makeText(getApplicationContext(), "Gagal cetak pdf", Toast.LENGTH_SHORT).show();

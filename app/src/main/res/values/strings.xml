@@ -1,18 +1,19 @@
 <resources>
-    <string name="app_name">Wakafcorner</string>
-    <string name="notif">WAKAFCORNER</string>
+    <string name="app_name">wakafcorner pulsa berkah</string>
+    <string name="notif">wakafcorner ppob penuh keberkahan!</string>
 
     <!--CUSTOMER SERVICE-->
-    <string name="whatsapp">628815392144</string>
+    <string name="whatsapp">6287755121107</string>
     <string name="telegram">https://t.me/wakafcorner</string>
-    <string name="email">cs@wakafcorner.com</string>
+    <string name="email">admin@wakafcorner.com</string>
 
     <!--KEBIJAKAN PRIVASI-->
-    <string name="kebijakan_privasi">https://wakafcorner.com/kebijakan</string>
-    <string name="ketentuan_layanan">https://wakafcorner.com/ketentuan</string>
+
+    <string name="kebijakan_privasi">https://wakafcorner.com/kebijakan_privasi</string>
+    <string name="ketentuan_layanan">https://wakafcorner.com/ketentuan_layanan</string>
 
     <!--TAMBAH PRODUK-->
-    <string name="tambah_produk">https://wakafcorner.com/hubungi</string>
+    <string name="tambah_produk">https://wakafcorner.com/tambah_produk</string>
 
     <!--HARGA-->
     <string name="harga">https://wakafcorner.com/harga</string>
@@ -21,6 +22,6 @@
     <string name="tag_line">Pulsa &amp; Lapak UMKM</string>
     <string name="website">www.wakafcorner.com</string>
     <string name="print_footer">Terimakasih sudah bertransaksi menggunakan wakafcorner</string>
-    <string name="download_footer">Struk ini merupakan bukti bayar sah yang dikeluarkan resmi melalui aplikasi wakafcorner. Download aplikasi wakafcorner di google playstore untuk menikmati fitur tanpa batas. Terimakasih telah menggunakan wakafcorner, kami doakan kamu semakin sukses dan sehat selalu.</string>
+    <string name="download_footer">Struk ini merupkan bukti bayar sah yang dekeluarkan resmi melalui aplikasi wakafcorner. Download aplikasi wakafcorner di google playstore untuk menikmati fitur tanpa batas. Terimakasih telah menggunakan wakafcorner, kami doakan kamu semakin sukses dan sehat selalu.</string>
     <string name="perusahaan">PT Digital Wakaf Indonesia</string>
 </resources>

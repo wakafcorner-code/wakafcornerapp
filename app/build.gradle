@@ -8,10 +8,9 @@ android {
     defaultConfig {
         applicationId "com.wakafcorner.pro"
         minSdkVersion 27
-        //noinspection OldTargetApi
         targetSdkVersion 36
-        versionCode 28
-        versionName "26.12.100"
+        versionCode 86
+        versionName "26.12.86"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
         // KEY
@@ -92,10 +91,6 @@ android {
         // DEPOSIT ACTIVITY MANUAL
         buildConfigField("String", "api_deposit_activity_masukkan_manual", "\"${api_deposit_activity_masukkan_manual}\"");
         buildConfigField("String", "api_deposit_activity_transaksi_manual", "\"${api_deposit_activity_transaksi_manual}\"");
-
-        // PAYMENT GATEWAY
-        buildConfigField("String", "api_payment_gateway_topup", "\"${api_payment_gateway_topup}\"");
-        buildConfigField("String", "api_payment_gateway_transfer", "\"${api_payment_gateway_transfer}\"");
 
         // TRANSFER ACTIVITY
         buildConfigField("String", "api_transfer_activity_masukkan", "\"${api_transfer_activity_masukkan}\"");
@@ -501,6 +496,10 @@ android {
         buildConfigField("String", "api_gambar_kategori", "\"${api_gambar_kategori}\"");
         buildConfigField("String", "api_gambar_produk", "\"${api_gambar_produk}\"");
 
+        // PAYMENT GATEWAY
+        buildConfigField("String", "api_payment_gateway_topup", "\"${api_payment_gateway_topup}\"");
+        buildConfigField("String", "api_payment_gateway_transfer", "\"${api_payment_gateway_transfer}\"");
+
     }
 
     buildTypes {
@@ -522,10 +521,10 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = 1.8
-        targetCompatibility = 1.8
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
-    namespace 'com.wakafcorner.pro'
+    namespace 'com.wakafcorner.pro' 
     buildFeatures {
         buildConfig true
     }
@@ -593,7 +592,7 @@ dependencies {
     implementation 'com.google.firebase:firebase-crashlytics:20.0.3'
 
     //DATASTORE
-    implementation "androidx.datastore:datastore-preferences:1.2.0"
+    implementation "androidx.datastore:datastore-preferences:1.3.0"
 
     //OKIO
     implementation "com.squareup.okio:okio:3.16.3"
